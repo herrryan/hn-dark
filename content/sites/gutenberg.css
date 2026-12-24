@@ -1,0 +1,697 @@
+/**
+ * Dark Mode Suite - Project Gutenberg Book Reader Stylesheet (gutenberg.org)
+ * Transforms raw Project Gutenberg HTML eBooks into an organized, comfortable
+ * dark reading experience with a chapter drawer, clean epigraphs, and zero white flash.
+ */
+
+/* Classic Book Serif when Apple SF Pro Typography switch is toggled off */
+html[data-dm-font="classic"]:not([data-dm-disabled="true"]) {
+  --dm-gb-font-body: Charter, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+
+html:not([data-dm-font="classic"]):not([data-dm-disabled="true"]) {
+  --dm-gb-font-body: var(--dm-font-family);
+}
+
+/* Hide all injected reader UI immediately if user disables dark mode */
+html[data-dm-disabled="true"] .dm-gb-only {
+  display: none !important;
+}
+
+/* ==========================================================================
+   1. Zero-FOUC Canvas & Reading Typography
+   ========================================================================== */
+
+html:not([data-dm-disabled="true"]) {
+  background-color: var(--dm-bg-page) !important;
+  scroll-behavior: smooth;
+  --dm-gb-font-scale: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-dm-disabled="true"]) {
+    scroll-behavior: auto;
+  }
+}
+
+html:not([data-dm-disabled="true"]) body {
+  background-color: var(--dm-bg-page) !important;
+  background-image: none !important;
+  color: var(--dm-text-primary) !important;
+  font-family: var(--dm-gb-font-body) !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Book reader surface (active on Gutenberg HTML book pages) */
+html[data-dm-gb-book="true"]:not([data-dm-disabled="true"]) body {
+  margin: 0 auto !important;
+  padding: 76px clamp(20px, 5vw, 56px) 96px !important;
+  box-sizing: border-box !important;
+  max-width: 760px !important;
+  width: min(94vw, 760px) !important;
+  background-color: var(--dm-bg-main) !important;
+  border-inline: 1px solid var(--dm-border) !important;
+  box-shadow: var(--dm-shadow) !important;
+  font-size: calc(clamp(1.0625rem, 1rem + 0.2vw, 1.16rem) * var(--dm-gb-font-scale, 1)) !important;
+  line-height: 1.8 !important;
+  min-height: 100vh !important;
+}
+
+html[data-dm-gb-book="true"][data-dm-width="full"]:not([data-dm-disabled="true"]) body {
+  max-width: 980px !important;
+  width: min(95vw, 980px) !important;
+}
+
+/* ==========================================================================
+   2. Scroll Progress Bar & Sticky Reader Toolbar
+   ========================================================================== */
+
+#dm-gb-progress {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 1400;
+  background: linear-gradient(90deg, var(--dm-accent), var(--dm-accent-secondary));
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes dm-gb-grow-progress {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    html:not([data-dm-disabled="true"]) #dm-gb-progress {
+      animation: dm-gb-grow-progress auto linear;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+.dm-gb-header {
+  position: fixed;
+  inset-block-start: 3px;
+  inset-inline: 0;
+  z-index: 1200;
+  background-color: var(--dm-header-bg);
+  border-bottom: 1px solid var(--dm-border);
+  font-family: var(--dm-font-family) !important;
+}
+
+html:not([data-dm-header="classic"]):not([data-dm-disabled="true"]) .dm-gb-header {
+  background-color: color-mix(in srgb, var(--dm-header-bg) 88%, transparent);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+}
+
+.dm-gb-header-inner {
+  max-width: 1040px;
+  min-height: 48px;
+  margin: 0 auto;
+  padding: 6px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dm-gb-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+
+.dm-gb-title-wrap {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.dm-gb-book-title {
+  color: var(--dm-text-title);
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dm-gb-chapter-status {
+  color: var(--dm-text-secondary);
+  font-size: 0.75rem;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dm-gb-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.dm-gb-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--dm-border-light);
+  background-color: var(--dm-bg-card);
+  color: var(--dm-text-primary);
+  font-family: var(--dm-font-family);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.dm-gb-btn:hover {
+  border-color: var(--dm-accent);
+  color: var(--dm-accent);
+  background-color: var(--dm-accent-dim);
+}
+
+.dm-gb-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.dm-gb-btn-primary {
+  background-color: var(--dm-accent-dim);
+  border-color: color-mix(in srgb, var(--dm-accent) 45%, transparent);
+  color: var(--dm-accent);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   3. Slide-Over Table of Contents Drawer
+   ========================================================================== */
+
+.dm-gb-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1290;
+  background-color: rgba(0, 0, 0, 0.52);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.dm-gb-backdrop[data-open="true"] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.dm-gb-drawer {
+  position: fixed;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: min(360px, 88vw);
+  z-index: 1300;
+  background-color: var(--dm-bg-main);
+  border-right: 1px solid var(--dm-border-light);
+  box-shadow: var(--dm-shadow);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(-100%);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  font-family: var(--dm-font-family) !important;
+}
+
+.dm-gb-drawer[data-open="true"] {
+  transform: translateX(0);
+}
+
+.dm-gb-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--dm-border);
+}
+
+.dm-gb-drawer-heading {
+  margin: 0 !important;
+  color: var(--dm-text-title) !important;
+  font-family: var(--dm-font-family) !important;
+  font-size: 0.95rem !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  text-align: left !important;
+}
+
+.dm-gb-drawer-meta {
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--dm-border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.76rem;
+  color: var(--dm-text-secondary);
+}
+
+.dm-gb-drawer-search {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--dm-border);
+}
+
+.dm-gb-drawer-search input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--dm-border-light);
+  background-color: var(--dm-input-bg);
+  color: var(--dm-text-primary);
+  font-family: var(--dm-font-family);
+  font-size: 0.84rem;
+  outline: none;
+}
+
+.dm-gb-drawer-search input:focus {
+  border-color: var(--dm-accent);
+  box-shadow: 0 0 0 3px var(--dm-accent-dim);
+}
+
+.dm-gb-toc-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+  margin: 0;
+  list-style: none;
+}
+
+.dm-gb-toc-item {
+  margin: 0;
+  padding: 0;
+}
+
+.dm-gb-toc-item[hidden] {
+  display: none;
+}
+
+.dm-gb-toc-link {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 9px 11px;
+  border-radius: 8px;
+  text-decoration: none !important;
+  color: var(--dm-text-primary) !important;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.dm-gb-toc-link:hover {
+  background-color: var(--dm-bg-card);
+  color: var(--dm-accent) !important;
+}
+
+.dm-gb-toc-link[aria-current="location"] {
+  background-color: var(--dm-accent-dim);
+  color: var(--dm-accent) !important;
+}
+
+.dm-gb-toc-label {
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.dm-gb-toc-sub {
+  font-size: 0.75rem;
+  color: var(--dm-text-secondary);
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Resume Reading Toast */
+.dm-gb-resume-toast {
+  position: fixed;
+  inset-block-end: 20px;
+  inset-inline-end: 20px;
+  z-index: 1250;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background-color: var(--dm-bg-elevated);
+  border: 1px solid var(--dm-border-light);
+  box-shadow: var(--dm-shadow);
+  color: var(--dm-text-primary);
+  font-family: var(--dm-font-family);
+  font-size: 0.84rem;
+}
+
+/* ==========================================================================
+   4. Collapsible Project Gutenberg Boilerplate (#pg-header / #pg-footer)
+   ========================================================================== */
+
+html[data-dm-gb-book="true"]:not([data-dm-disabled="true"]) details.dm-gb-boilerplate {
+  margin: 0 0 1.75rem !important;
+  padding: 0 !important;
+  border: 1px solid var(--dm-border) !important;
+  border-radius: 12px !important;
+  background-color: var(--dm-bg-card) !important;
+  font-family: var(--dm-font-family) !important;
+  overflow: hidden;
+}
+
+html[data-dm-gb-book="true"]:not([data-dm-disabled="true"]) details.dm-gb-boilerplate > summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 10px 16px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--dm-text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  user-select: none;
+}
+
+html[data-dm-gb-book="true"]:not([data-dm-disabled="true"]) details.dm-gb-boilerplate > summary::-webkit-details-marker {
+  display: none;
+}
+
+html[data-dm-gb-book="true"]:not([data-dm-disabled="true"]) details.dm-gb-boilerplate > summary:hover {
+  color: var(--dm-accent);
+}
+
+html[data-dm-gb-book="true"]:not([data-dm-disabled="true"]) details.dm-gb-boilerplate > section {
+  padding: 12px 18px 18px !important;
+  border-top: 1px solid var(--dm-border) !important;
+  font-size: 0.86rem !important;
+  line-height: 1.6 !important;
+  color: var(--dm-text-secondary) !important;
+}
+
+html[data-dm-gb-book="true"]:not([data-dm-disabled="true"]) :is(#pg-header, #pg-footer) :is(div, p, li, h2, span, strong) {
+  color: var(--dm-text-secondary) !important;
+  background: transparent !important;
+  font-family: var(--dm-font-family) !important;
+  font-size: 0.86rem !important;
+  line-height: 1.55 !important;
+  text-align: left !important;
+  margin-left: 0 !important;
+  text-indent: 0 !important;
+}
+
+/* ==========================================================================
+   5. Book Content Typography, Epigraph Boxes, Drop Caps & Illustrations
+   ========================================================================== */
+
+html[data-dm-gb-book="true"]:not([data-dm-disabled="true"]) :is(h1, h2, h3, h4) {
+  color: var(--dm-text-title) !important;
+  font-family: var(--dm-gb-font-body) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.25 !important;
+  text-wrap: balance;
+  scroll-margin-top: 72px;
+}
+
+html[data-dm-gb-book="true"]:not([data-dm-disabled="true"]) h1 {
+  font-size: clamp(1.9rem, 1.5rem + 1.4vw, 2.5rem) !important;
+  margin: 1.5rem 0 1.2rem !important;
+}
+
+html[data-dm-gb-book="true"]:not([data-dm-disabled="true"]) h2 {
+  font-size: clamp(1.35rem, 1.15rem + 0.65vw, 1.7rem) !important;
+  margin: 2.4rem 0 1rem !important;
+}
+
+html[data-dm-gb-book="true"]:not([data-dm-disabled="true"]) h3 {
+  font-size: 1.18rem !important;
+  margin: 1.8rem 0 0.75rem !important;
+}
+
+html[data-dm-gb-book="true"]:not([data-dm-disabled="true"]) p {
+  color: var(--dm-text-primary) !important;
+  font-family: var(--dm-gb-font-body) !important;
+  font-size: inherit !important;
+  line-height: 1.8 !important;
+  text-align: left !important;
+  text-indent: 0 !important;
+  margin: 0 0 1.15em !important;
+  text-wrap: pretty;
+}
+
+html[data-dm-gb-book="true"]:not([data-dm-disabled="true"]) p.date,
+html[data-dm-gb-book="true"]:not([data-dm-disabled="true"]) p.right {
+  color: var(--dm-text-secondary) !important;
+  text-align: right !important;
+  margin-right: 0 !important;
+  font-size: 0.92em !important;
+}
+
+html[data-dm-gb-book="true"]:not([data-dm-disabled="true"]) p.intro,
+html[data-dm-gb-book="true"]:not([data-dm-disabled="true"]) p.center {
+  text-align: center !important;
+  color: var(--dm-text-secondary) !important;
+}
+
+/* Cleanly style Gutenberg TOC entries and fix absolute .ralign page numbers */
+html[data-dm-gb-book="true"]:not([data-dm-disabled="true"]) .content1,
+html[data-dm-gb-book="true"]:not([data-dm-disabled="true"]) .content2,
+html[data-dm-gb-book="true"]:not([data-dm-disabled="true"]) .illus {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  text-indent: 0 !important;
+}
+
+html[data-dm-gb-book="true"]:not([data-dm-disabled="true"]) .content2 {
+  color: var(--dm-text-secondary) !important;
+  padding-inline-start: 1.25rem !important;
+  margin-bottom: 1.1rem !important;
+}
+
+html[data-dm-gb-book="true"]:not([data-dm-disabled="true"]) .ralign {
+  position: static !important;
+  float: right !important;
+  color: var(--dm-text-muted) !important;
+  font-family: var(--dm-font-code) !important;
+  font-size: 0.8em !important;
+  margin-inline-start: 10px !important;
+}
+
+html[data-dm-gb-book="true"]:not([data-dm-disabled="true"]) .pagenum {
+  display: none !important;
+}
+
+/* Epigraph / Letter-header boxes (e.g., .centerbox1.bbox in pg21959) */
+html[data-dm-gb-book="true"]:not([data-dm-disabled="true"]) .centerbox1,
+html[data-dm-gb-book="true"]:not([data-dm-disabled="true"]) .bbox {
+  border: none !important;
+  background: transparent !important;
+  width: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+html[data-dm-gb-book="true"]:not([data-dm-disabled="true"]) .centerbox1 {
+  margin: 2.5rem 0 1.6rem !important;
+  padding: 18px 22px !important;
+  background-color: var(--dm-bg-card) !important;
+  border: 1px solid var(--dm-border) !important;
+  border-inline-start: 3px solid var(--dm-accent) !important;
+  border-radius: 12px !important;
+  color: var(--dm-text-secondary) !important;
+}
+
+html[data-dm-gb-book="true"]:not([data-dm-disabled="true"]) .centerbox1 > br {
+  display: none !important;
+}
+
+html[data-dm-gb-book="true"]:not([data-dm-disabled="true"]) .centerbox1 .chapter {
+  display: inline-block !important;
+  font-family: var(--dm-font-code) !important;
+  font-size: 0.78rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  color: var(--dm-accent) !important;
+  background-color: var(--dm-accent-dim) !important;
+  padding: 3px 9px !important;
+  border-radius: 6px !important;
+  margin-bottom: 10px !important;
+}
+
+html[data-dm-gb-book="true"]:not([data-dm-disabled="true"]) .centerbox2 {
+  color: var(--dm-text-primary) !important;
+  font-size: 0.96em !important;
+  line-height: 1.65 !important;
+}
+
+/* Refined drop cap */
+html[data-dm-gb-book="true"]:not([data-dm-disabled="true"]) .dropcap {
+  float: left !important;
+  font-size: 2.75em !important;
+  line-height: 0.85 !important;
+  padding-right: 0.14em !important;
+  padding-top: 0.06em !important;
+  color: var(--dm-accent) !important;
+  font-weight: 700 !important;
+}
+
+/* Dividers, blockquotes, links, tables */
+html[data-dm-gb-book="true"]:not([data-dm-disabled="true"]) hr {
+  border: none !important;
+  border-top: 1px solid var(--dm-border) !important;
+  width: 100% !important;
+  margin: 2rem 0 !important;
+}
+
+html[data-dm-gb-book="true"]:not([data-dm-disabled="true"]) blockquote {
+  margin: 1.4rem 0 !important;
+  padding: 12px 18px !important;
+  background-color: var(--dm-bg-card) !important;
+  border-inline-start: 3px solid var(--dm-accent) !important;
+  border-radius: 0 10px 10px 0 !important;
+  color: var(--dm-text-secondary) !important;
+}
+
+html:not([data-dm-disabled="true"]) a:link {
+  color: var(--dm-accent) !important;
+  text-decoration-color: color-mix(in srgb, var(--dm-accent) 45%, transparent);
+  text-underline-offset: 0.2em;
+}
+
+html[data-dm-dim-visited="true"]:not([data-dm-disabled="true"]) a:visited {
+  color: var(--dm-text-visited) !important;
+}
+
+html:not([data-dm-disabled="true"]) a:hover {
+  color: var(--dm-accent-hover) !important;
+}
+
+html[data-dm-gb-book="true"]:not([data-dm-disabled="true"]) :is([id], a[name]) {
+  scroll-margin-top: 76px;
+}
+
+/* Illustrations & Figures */
+html[data-dm-gb-book="true"]:not([data-dm-disabled="true"]) img {
+  max-width: 100% !important;
+  height: auto !important;
+  border-radius: 10px !important;
+  border: 1px solid var(--dm-border) !important;
+  filter: brightness(0.9) contrast(1.04);
+  transition: filter 0.2s ease;
+}
+
+html[data-dm-gb-book="true"]:not([data-dm-disabled="true"]) img:hover {
+  filter: brightness(1) contrast(1);
+}
+
+html[data-dm-gb-book="true"]:not([data-dm-disabled="true"]) .fig,
+html[data-dm-gb-book="true"]:not([data-dm-disabled="true"]) figure {
+  margin: 2rem auto !important;
+  text-align: center !important;
+  max-width: 100% !important;
+}
+
+html[data-dm-gb-book="true"]:not([data-dm-disabled="true"]) figcaption,
+html[data-dm-gb-book="true"]:not([data-dm-disabled="true"]) .caption {
+  margin-top: 0.65rem !important;
+  color: var(--dm-text-secondary) !important;
+  font-size: 0.88em !important;
+  font-style: italic;
+  text-align: center !important;
+}
+
+/* ==========================================================================
+   6. Bilingual / Chinese Translation Blocks (.dm-gb-zh)
+   ========================================================================== */
+
+html[data-dm-gb-book="true"]:not([data-dm-disabled="true"]) .dm-gb-zh {
+  display: block;
+  margin: -0.55em 0 1.35em;
+  padding: 10px 14px;
+  border-radius: 0 10px 10px 0;
+  border-inline-start: 2px solid color-mix(in srgb, var(--dm-accent) 65%, transparent);
+  background-color: color-mix(in srgb, var(--dm-bg-card) 82%, transparent);
+  color: var(--dm-text-primary);
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", var(--dm-font-family), sans-serif !important;
+  font-size: 0.94em;
+  line-height: 1.78;
+  letter-spacing: 0.01em;
+}
+
+html[data-dm-gb-book="true"]:not([data-dm-disabled="true"]) .dm-gb-zh[data-state="loading"] {
+  color: var(--dm-text-muted);
+  font-style: italic;
+}
+
+html[data-dm-gb-book="true"]:not([data-dm-disabled="true"]) .dm-gb-zh[data-state="error"] {
+  color: #ff6961;
+  font-size: 0.84em;
+  cursor: pointer;
+}
+
+/* Hide translation blocks when translation is toggled off (keep pinned single-paragraph ones) */
+html[data-dm-gb-zh="off"] .dm-gb-zh:not([data-pinned="true"]) {
+  display: none !important;
+}
+
+/* Floating per-paragraph on-demand translate trigger */
+.dm-gb-para-btn {
+  position: fixed;
+  z-index: 1150;
+  min-height: 24px;
+  padding: 0 7px;
+  font-size: 0.72rem;
+  line-height: 1;
+  border-radius: 6px;
+  opacity: 0.86;
+  box-shadow: var(--dm-shadow);
+}
+
+/* Chinese-only mode: hide translated English source blocks cleanly */
+html[data-dm-gb-zh="zh-only"]:not([data-dm-disabled="true"]) [data-dm-gb-has-zh="true"] {
+  display: none !important;
+}
+
+html[data-dm-gb-zh="zh-only"]:not([data-dm-disabled="true"]) .dm-gb-zh {
+  margin: 0 0 1.15em;
+  padding: 0;
+  border-inline-start: none;
+  background-color: transparent;
+  font-size: 1em;
+}
+
+/* ==========================================================================
+   7. Non-Book Gutenberg Catalog Pages (Fallback Dark Mode)
+   ========================================================================== */
+
+html:not([data-dm-gb-book="true"]):not([data-dm-disabled="true"]) :is(header, nav, main, .page_content, .body, #content, .results, table, tr, td, th) {
+  background-color: var(--dm-bg-main) !important;
+  color: var(--dm-text-primary) !important;
+  border-color: var(--dm-border) !important;
+}
+
+html:not([data-dm-gb-book="true"]):not([data-dm-disabled="true"]) :is(input, select, button) {
+  background-color: var(--dm-input-bg) !important;
+  color: var(--dm-text-primary) !important;
+  border-color: var(--dm-border-light) !important;
+}

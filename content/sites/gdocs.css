@@ -1,0 +1,601 @@
+/**
+ * Dark Mode Suite - Google Docs Site Stylesheet (docs.google.com)
+ * Bridges shared --dm-* palette & accent tokens directly into Google Docs'
+ * GM3 (--gm3-sys-color-*) design system, plus canvas page inversion,
+ * cursor/selection visibility, home screen hub, and published /pub docs.
+ */
+
+/* ==========================================================================
+   1. GM3 Design System Token Bridge (Zero-FOUC & Palette Customization)
+   ========================================================================== */
+
+html:not([data-dm-disabled="true"]),
+html:not([data-dm-disabled="true"]) .docsDarkMode,
+html:not([data-dm-disabled="true"]) body {
+  --gm3-sys-color-background: var(--dm-bg-page) !important;
+  --gm3-sys-color-background-rgb: 18, 18, 20 !important;
+  --gm3-sys-color-surface: var(--dm-bg-main) !important;
+  --gm3-sys-color-surface-rgb: 22, 22, 23 !important;
+  --gm3-sys-color-surface-dim: var(--dm-bg-page) !important;
+  --gm3-sys-color-surface-bright: var(--dm-bg-elevated) !important;
+  --gm3-sys-color-surface-container-lowest: var(--dm-bg-page) !important;
+  --gm3-sys-color-surface-container-low: var(--dm-bg-main) !important;
+  --gm3-sys-color-surface-container: var(--dm-bg-card) !important;
+  --gm3-sys-color-surface-container-high: var(--dm-bg-elevated) !important;
+  --gm3-sys-color-surface-container-highest: var(--dm-bg-elevated) !important;
+  --gm3-sys-color-surface-variant: var(--dm-bg-card) !important;
+
+  --gm3-sys-color-on-background: var(--dm-text-primary) !important;
+  --gm3-sys-color-on-surface: var(--dm-text-primary) !important;
+  --gm3-sys-color-on-surface-rgb: 245, 245, 247 !important;
+  --gm3-sys-color-on-surface-variant: var(--dm-text-secondary) !important;
+  --gm3-sys-color-on-surface-variant-rgb: 161, 161, 170 !important;
+
+  --gm3-sys-color-outline: var(--dm-border-light) !important;
+  --gm3-sys-color-outline-variant: var(--dm-border) !important;
+
+  --gm3-sys-color-primary: var(--dm-accent) !important;
+  --gm3-sys-color-primary-container: var(--dm-accent-dim) !important;
+  --gm3-sys-color-on-primary: var(--dm-accent-contrast) !important;
+  --gm3-sys-color-on-primary-container: var(--dm-accent) !important;
+
+  --gm3-sys-color-secondary: var(--dm-accent-secondary) !important;
+  --gm3-sys-color-secondary-container: var(--dm-accent-dim) !important;
+  --gm3-sys-color-on-secondary-container: var(--dm-accent) !important;
+
+  --gm3-sys-color-inverse-surface: var(--dm-bg-elevated) !important;
+  --gm3-sys-color-inverse-on-surface: var(--dm-text-primary) !important;
+  --gm3-sys-color-inverse-primary: var(--dm-accent) !important;
+}
+
+/* Activate Google's official dark vector icon sprite even before JS adds .docsDarkMode */
+html:not([data-dm-disabled="true"]) .docs-material .docs-icon-img:not(.docs-icon-masked-image) {
+  content: url("https://ssl.gstatic.com/docs/common/material_common_sprite1063_dark_osv.svg");
+}
+
+/* ==========================================================================
+   2. Base Workspace, Pageless Shell, & Desk Background
+   ========================================================================== */
+
+html:not([data-dm-disabled="true"]),
+html:not([data-dm-disabled="true"]) :is(
+  body,
+  body.docs-grille-gm3,
+  body.docs-body-pageless,
+  body.docs-hub,
+  .docs-gm,
+  #docs-editor-container,
+  #docs-editor,
+  #kix-appview,
+  .kix-appview-editor-container,
+  .kix-appview-editor,
+  .kix-rotatingtilemanager
+) {
+  background-color: var(--dm-bg-page) !important;
+  color: var(--dm-text-primary) !important;
+}
+
+/* ==========================================================================
+   3. Top Chrome, Title Bar, & Menu Bar
+   ========================================================================== */
+
+html:not([data-dm-disabled="true"]) :is(
+  #docs-chrome,
+  #docs-header,
+  #docs-header-container,
+  .docs-titlebar-container,
+  #docs-menubar,
+  .docs-menubar
+) {
+  background-color: var(--dm-header-bg) !important;
+  color: var(--dm-text-primary) !important;
+  border-color: var(--dm-border) !important;
+}
+
+html:not([data-dm-disabled="true"]) .docs-titlebar-buttons {
+  background-color: transparent !important;
+}
+
+html:not([data-dm-header="classic"]):not([data-dm-disabled="true"]) #docs-chrome {
+  background-color: color-mix(in srgb, var(--dm-header-bg) 92%, transparent) !important;
+  backdrop-filter: blur(18px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
+}
+
+/* Document Title (both editable input and view/suggest label, preserving native visibility) */
+html:not([data-dm-disabled="true"]) :is(
+  .docs-title-input-label,
+  .docs-title-input-label-inner
+) {
+  color: var(--dm-text-title) !important;
+}
+
+html:not([data-dm-disabled="true"]) input.docs-title-input {
+  background-color: transparent !important;
+  color: var(--dm-text-title) !important;
+  border: 1px solid transparent !important;
+  border-radius: 6px !important;
+}
+
+html:not([data-dm-disabled="true"]) input.docs-title-input:hover {
+  border-color: var(--dm-border-light) !important;
+}
+
+html:not([data-dm-disabled="true"]) input.docs-title-input:focus {
+  background-color: var(--dm-input-bg) !important;
+  border-color: var(--dm-accent) !important;
+  box-shadow: 0 0 0 2px var(--dm-accent-dim) !important;
+}
+
+/* Top Menu Buttons (File, Edit, View, Insert, Format, Tools, Extensions, Help) */
+html:not([data-dm-disabled="true"]) .menu-button {
+  color: var(--dm-text-primary) !important;
+  background-color: transparent !important;
+  border-radius: 6px !important;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+html:not([data-dm-disabled="true"]) .menu-button:is(:hover, .goog-control-hover, .goog-control-open) {
+  background-color: var(--dm-bg-card) !important;
+  color: var(--dm-accent) !important;
+}
+
+/* Primary Share Action Button */
+html:not([data-dm-disabled="true"]) #docs-titlebar-share-client-button .jfk-button {
+  background-color: var(--dm-accent) !important;
+  color: var(--dm-accent-contrast) !important;
+  border: none !important;
+}
+
+/* ==========================================================================
+   4. Primary Formatting Toolbar & Mode Switcher
+   ========================================================================== */
+
+html:not([data-dm-disabled="true"]) #docs-toolbar-wrapper {
+  background-color: var(--dm-bg-card) !important;
+  border-top: 1px solid var(--dm-border) !important;
+  border-bottom: 1px solid var(--dm-border) !important;
+  box-shadow: none !important;
+}
+
+html:not([data-dm-disabled="true"]) :is(
+  #docs-primary-toolbars,
+  .goog-toolbar,
+  #docs-omnibox-toolbar,
+  #docs-toolbar-mode-switcher,
+  #docs-align-palette
+) {
+  background-color: transparent !important;
+  color: var(--dm-text-primary) !important;
+}
+
+html:not([data-dm-disabled="true"]) .docs-omnibox-input {
+  background-color: var(--dm-input-bg) !important;
+  color: var(--dm-text-primary) !important;
+  border: 1px solid var(--dm-border) !important;
+  border-radius: 980px !important;
+}
+
+html:not([data-dm-disabled="true"]) .docs-omnibox-input::placeholder {
+  color: var(--dm-text-muted) !important;
+}
+
+html:not([data-dm-disabled="true"]) :is(
+  .goog-toolbar-button,
+  .goog-toolbar-toggle-button,
+  .goog-toolbar-menu-button,
+  .goog-toolbar-combo-button,
+  .goog-toolbar-select
+) {
+  background-color: transparent !important;
+  color: var(--dm-text-primary) !important;
+  border-color: transparent !important;
+  border-radius: 6px !important;
+}
+
+html:not([data-dm-disabled="true"]) :is(
+  .goog-toolbar-button-hover,
+  .goog-toolbar-button-checked,
+  .goog-toolbar-button-active,
+  .goog-toolbar-button-selected,
+  .goog-toolbar-menu-button-hover,
+  .goog-toolbar-menu-button-open,
+  .goog-toolbar-combo-button-hover,
+  .goog-toolbar-combo-button-open
+) {
+  background-color: var(--dm-accent-dim) !important;
+  color: var(--dm-accent) !important;
+}
+
+html:not([data-dm-disabled="true"]) :is(
+  .goog-toolbar-button-inner-box,
+  .goog-toolbar-menu-button-caption,
+  .goog-toolbar-combo-button-input,
+  #fontSizeSelect input
+) {
+  color: var(--dm-text-primary) !important;
+  background-color: transparent !important;
+}
+
+html:not([data-dm-disabled="true"]) .goog-toolbar-separator {
+  border-color: var(--dm-border) !important;
+  background-color: transparent !important;
+}
+
+/* ==========================================================================
+   5. Horizontal & Vertical Rulers
+   ========================================================================== */
+
+html:not([data-dm-disabled="true"]) :is(
+  #kix-horizontal-ruler,
+  #kix-vertical-ruler,
+  #kix-horizontal-ruler-container,
+  .kix-ruler-background,
+  .kix-ruler-background-inner,
+  .docs-ruler-background,
+  .docs-ruler-background-inner
+) {
+  background-color: var(--dm-bg-main) !important;
+  border-color: var(--dm-border) !important;
+}
+
+html:not([data-dm-disabled="true"]) #kix-vertical-ruler::before {
+  background-color: var(--dm-bg-main) !important;
+}
+
+html:not([data-dm-disabled="true"]) :is(.docs-ruler-face, .docs-ruler-face-inner) {
+  background-color: var(--dm-bg-card) !important;
+}
+
+html:not([data-dm-disabled="true"]) .docs-ruler-face-number {
+  color: var(--dm-text-secondary) !important;
+}
+
+html:not([data-dm-disabled="true"]) :is(
+  .docs-ruler-face-minor-division,
+  .docs-ruler-face-major-division
+) {
+  border-color: var(--dm-border-light) !important;
+}
+
+/* ==========================================================================
+   6. Document Canvas (Paginated & Pageless), Caret, & Selection
+   ========================================================================== */
+
+html:not([data-dm-docs-canvas="light"]):not([data-dm-disabled="true"]) .kix-page-paginated {
+  background-color: var(--dm-bg-main) !important;
+  box-shadow: var(--dm-shadow) !important;
+  outline: 1px solid var(--dm-border) !important;
+}
+
+html:not([data-dm-docs-canvas="light"]):not([data-dm-disabled="true"]) :is(
+  .kix-rotatingtilemanager-content,
+  .kix-page-canvas-compact-mode
+) {
+  background-color: transparent !important;
+}
+
+html:not([data-dm-docs-canvas="light"]):not([data-dm-disabled="true"]) :is(
+  .kix-appview-editor canvas,
+  #kix-appview canvas,
+  .kix-canvas-tile-content canvas,
+  canvas.kix-canvas-tile-content,
+  .kix-pageless-canvas-container canvas
+) {
+  filter: var(--dm-docs-canvas-filter) !important;
+}
+
+/* User typing caret (preserve collaborator named cursors) */
+html:not([data-dm-docs-canvas="light"]):not([data-dm-disabled="true"]) .kix-cursor:not(:has(.kix-cursor-name:not(:empty))) .kix-cursor-caret {
+  border-color: var(--dm-accent) !important;
+}
+
+/* Legible selection highlight over dark canvas */
+html:not([data-dm-docs-canvas="light"]):not([data-dm-disabled="true"]) .kix-canvas-tile-selection {
+  mix-blend-mode: normal !important;
+}
+
+html:not([data-dm-docs-canvas="light"]):not([data-dm-disabled="true"]) .kix-canvas-tile-selection svg > rect {
+  fill: var(--dm-accent) !important;
+  fill-opacity: 0.28 !important;
+}
+
+html[data-dm-docs-canvas="light"]:not([data-dm-disabled="true"]) .kix-page-paginated {
+  box-shadow: var(--dm-shadow) !important;
+}
+
+/* ==========================================================================
+   7. Left Document Tabs / Outline Sidebar & Right Companion Rail
+   ========================================================================== */
+
+html:not([data-dm-disabled="true"]) :is(
+  .left-sidebar-container,
+  .navigation-widget,
+  .navigation-widget-unified-styling,
+  .navigation-widget-floating-navigation-button,
+  .docs-navigation-tab-sidebar,
+  .outlines-widget,
+  .kix-outlines-widget-header,
+  .kix-outlines-widget-header-contents
+) {
+  background-color: var(--dm-bg-page) !important;
+  color: var(--dm-text-secondary) !important;
+  border-color: var(--dm-border) !important;
+}
+
+html:not([data-dm-disabled="true"]) :is(
+  .navigation-widget-header,
+  .navigation-item,
+  .navigation-item-content,
+  .chapter-item,
+  .chapter-label-content,
+  .docs-navigation-tab-button
+) {
+  color: var(--dm-text-secondary) !important;
+}
+
+html:not([data-dm-disabled="true"]) :is(
+  .chapter-item-label-and-buttons-container:hover,
+  .navigation-item:hover
+) {
+  background-color: var(--dm-bg-card) !important;
+  border-radius: 980px !important;
+}
+
+html:not([data-dm-disabled="true"]) :is(
+  .chapter-item-label-and-buttons-container-selected,
+  .navigation-item.location-indicator-highlight,
+  .docs-navigation-tab-active
+) {
+  background-color: var(--dm-accent-dim) !important;
+  color: var(--dm-accent) !important;
+}
+
+html:not([data-dm-disabled="true"]) :is(
+  .chapter-item-label-and-buttons-container-selected .chapter-label-content,
+  .location-indicator-highlight .navigation-item-content
+) {
+  color: var(--dm-accent) !important;
+  font-weight: 600 !important;
+}
+
+html:not([data-dm-disabled="true"]) .chapter-item-label-and-buttons-container-selected .docs-icon-masked-image {
+  background-color: var(--dm-accent) !important;
+}
+
+/* Outline tree vertical lines */
+html:not([data-dm-disabled="true"]) :is(
+  .navigation-item-vertical-line-top,
+  .navigation-item-vertical-line-middle,
+  .navigation-item-vertical-line-bottom
+) {
+  background-color: var(--dm-thread-line) !important;
+}
+
+html[data-dm-guides="false"]:not([data-dm-disabled="true"]) :is(
+  .navigation-item-vertical-line-top,
+  .navigation-item-vertical-line-middle,
+  .navigation-item-vertical-line-bottom
+) {
+  opacity: 0 !important;
+}
+
+html:not([data-dm-disabled="true"]) :is(
+  .companion-app-switcher-container,
+  .docs-companion-app-switcher-container,
+  .companion-collapser-button-container
+) {
+  background-color: var(--dm-bg-main) !important;
+  border-color: var(--dm-border) !important;
+}
+
+/* ==========================================================================
+   8. Menus, Dialogs, Find & Replace, & Comments Stream
+   ========================================================================== */
+
+html:not([data-dm-disabled="true"]) :is(.goog-menu, .apps-menu-hide-mnemonics) {
+  background-color: var(--dm-bg-card) !important;
+  border: 1px solid var(--dm-border-light) !important;
+  border-radius: 10px !important;
+  box-shadow: var(--dm-shadow) !important;
+}
+
+html:not([data-dm-disabled="true"]) :is(
+  .goog-menuitem,
+  .goog-menuitem-content,
+  .goog-menuitem-label
+) {
+  color: var(--dm-text-primary) !important;
+}
+
+html:not([data-dm-disabled="true"]) .apps-menuitem-accel {
+  color: var(--dm-text-muted) !important;
+}
+
+html:not([data-dm-disabled="true"]) .goog-menuitem-disabled :is(
+  .goog-menuitem-content,
+  .goog-menuitem-label,
+  .apps-menuitem-accel
+) {
+  color: var(--dm-text-muted) !important;
+  opacity: 0.5 !important;
+}
+
+html:not([data-dm-disabled="true"]) :is(.goog-menuitem-highlight, .goog-menuitem-hover) {
+  background-color: var(--dm-accent-dim) !important;
+}
+
+html:not([data-dm-disabled="true"]) :is(.goog-menuitem-highlight, .goog-menuitem-hover) :is(
+  .goog-menuitem-content,
+  .goog-menuitem-label
+) {
+  color: var(--dm-accent) !important;
+}
+
+html:not([data-dm-disabled="true"]) .goog-menuseparator {
+  border-color: var(--dm-border) !important;
+}
+
+html:not([data-dm-disabled="true"]) :is(
+  .docs-slidingdialog,
+  .docs-findinput-container,
+  .kix-header-footer-bubble,
+  .docs-bubble,
+  .docs-material-bubble
+) {
+  background-color: var(--dm-bg-card) !important;
+  border: 1px solid var(--dm-border-light) !important;
+  color: var(--dm-text-primary) !important;
+  box-shadow: var(--dm-shadow) !important;
+}
+
+html:not([data-dm-disabled="true"]) :is(.docs-findinput-input, .docs-findinput-count) {
+  color: var(--dm-text-primary) !important;
+  background-color: transparent !important;
+}
+
+html:not([data-dm-disabled="true"]) :is(
+  .modal-dialog,
+  .modal-dialog-title,
+  .modal-dialog-content,
+  .modal-dialog-buttons,
+  .docs-material-dialog,
+  .appsElementsGm3WizSnackbar-snackbar__surface
+) {
+  background-color: var(--dm-bg-elevated) !important;
+  color: var(--dm-text-primary) !important;
+  border: 1px solid var(--dm-border-light) !important;
+  box-shadow: var(--dm-shadow) !important;
+}
+
+/* Comments & Suggestions Cards */
+html:not([data-dm-disabled="true"]) :is(
+  .docos-anchoreddocoview,
+  .docos-docoview-active,
+  .docos-streampane-container,
+  .docos-streampane-header,
+  .docos-docoview-rootreply,
+  .docos-replyview-first,
+  .docos-anchoreddocoview .docos-show-more,
+  .docos-anchoreddocoview .docos-show-less
+) {
+  background-color: var(--dm-bg-card) !important;
+  color: var(--dm-text-primary) !important;
+  border-color: var(--dm-border) !important;
+}
+
+html:not([data-dm-disabled="true"]) .docos-author {
+  color: var(--dm-text-title) !important;
+}
+
+html:not([data-dm-disabled="true"]) :is(.docos-body, .docos-replyview-body, .docos-input-textarea) {
+  color: var(--dm-text-primary) !important;
+  background-color: var(--dm-input-bg) !important;
+  border-color: var(--dm-border-light) !important;
+}
+
+html:not([data-dm-disabled="true"]) :is(.docos-metadata, .docos-replyview-timestamp) {
+  color: var(--dm-text-secondary) !important;
+}
+
+/* ==========================================================================
+   9. Google Docs Home Screen (/, /u/0/, /document/u/0/) & Published (/pub)
+   ========================================================================== */
+
+html:not([data-dm-disabled="true"]) :is(
+  .docs-homescreen-homescreenmain,
+  .docs-homescreen-container,
+  .docs-homescreen-item-container,
+  .docs-homescreen-item-section,
+  .docs-homescreen-floater-header,
+  header#gb,
+  header#gb > div
+) {
+  background-color: var(--dm-bg-page) !important;
+  color: var(--dm-text-primary) !important;
+}
+
+html:not([data-dm-disabled="true"]) .docs-homescreen-templates-container {
+  background-color: var(--dm-bg-main) !important;
+  border-bottom: 1px solid var(--dm-border) !important;
+}
+
+html:not([data-dm-disabled="true"]) :is(
+  .docs-homescreen-grid-item,
+  .docs-homescreen-list-item
+) {
+  background-color: var(--dm-bg-card) !important;
+  border-color: var(--dm-border) !important;
+  color: var(--dm-text-primary) !important;
+  border-radius: 10px !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+html:not([data-dm-disabled="true"]) :is(
+  .docs-homescreen-grid-item:hover,
+  .docs-homescreen-list-item:hover
+) {
+  background-color: var(--dm-bg-elevated) !important;
+  border-color: var(--dm-accent) !important;
+}
+
+html:not([data-dm-disabled="true"]) :is(
+  .docs-homescreen-grid-item-title,
+  .docs-homescreen-list-item-title-value,
+  .docs-homescreen-templates-templateview-title,
+  .docs-homescreen-list-header,
+  .docs-homescreen-grid-header-title
+) {
+  color: var(--dm-text-title) !important;
+}
+
+html:not([data-dm-disabled="true"]) :is(
+  .docs-homescreen-grid-item-time,
+  .docs-homescreen-list-item-time,
+  .docs-homescreen-templates-templateview-style,
+  .docs-homescreen-owner-filter-button
+) {
+  color: var(--dm-text-secondary) !important;
+}
+
+html:not([data-dm-docs-canvas="light"]):not([data-dm-disabled="true"]) :is(
+  .docs-homescreen-grid-item-thumbnail,
+  .docs-homescreen-templates-templateview-preview img
+) {
+  filter: var(--dm-docs-canvas-filter);
+}
+
+html:not([data-dm-disabled="true"]) #gb form[role="search"] {
+  background-color: var(--dm-input-bg) !important;
+  border: 1px solid var(--dm-border) !important;
+  border-radius: 980px !important;
+}
+
+html:not([data-dm-disabled="true"]) #gb form[role="search"] input {
+  color: var(--dm-text-primary) !important;
+  background-color: transparent !important;
+}
+
+/* Published Google Docs (/document/d/e/.../pub) */
+html:not([data-dm-disabled="true"]) :is(#header, #banners, #contents, #footer) {
+  background-color: var(--dm-bg-page) !important;
+  color: var(--dm-text-primary) !important;
+  border-color: var(--dm-border) !important;
+}
+
+html:not([data-dm-disabled="true"]) #contents > div {
+  background-color: var(--dm-bg-main) !important;
+  color: var(--dm-text-primary) !important;
+  border: 1px solid var(--dm-border) !important;
+  border-radius: 12px !important;
+  box-shadow: var(--dm-shadow) !important;
+}
+
+html:not([data-dm-disabled="true"]) #contents :is(p, span, li, td, th, h1, h2, h3, h4, h5, h6) {
+  color: var(--dm-text-primary) !important;
+  background-color: transparent !important;
+}
+
+html:not([data-dm-disabled="true"]) #contents a {
+  color: var(--dm-accent) !important;
+}

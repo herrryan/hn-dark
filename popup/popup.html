@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hacker News Dark Mode</title>
+  <meta name="color-scheme" content="dark">
+  <title>Dark Mode Suite</title>
   <link rel="stylesheet" href="popup.css">
 </head>
 <body>
@@ -11,21 +12,103 @@
     <!-- Header with Master Toggle -->
     <header class="header">
       <div class="brand">
-        <div class="logo-box">
-          <span class="logo-letter">Y</span>
+        <div class="logo-box" aria-hidden="true">
+          <span class="logo-letter">☾</span>
         </div>
         <div class="brand-text">
-          <h1 class="brand-title">HN Dark Mode</h1>
-          <span class="brand-subtitle">news.ycombinator.com</span>
+          <h1 class="brand-title">Dark Mode Suite</h1>
+          <span class="brand-subtitle" id="brand-subtitle">HN · Docs · X · PG · Gutenberg</span>
         </div>
       </div>
-      <label class="switch" title="Toggle dark mode on/off">
-        <input type="checkbox" id="toggle-enabled">
+      <label class="switch" title="Toggle all sites dark mode on/off">
+        <input type="checkbox" id="toggle-enabled" aria-label="Enable Dark Mode Suite">
         <span class="slider"></span>
       </label>
     </header>
 
+    <!-- Permission Prompt Banner (shown only if Chrome withheld new host permissions on update) -->
+    <div class="permission-banner" id="permission-banner" hidden>
+      <span class="permission-text">Site access is required to apply dark mode across all supported sites.</span>
+      <button type="button" class="permission-btn" id="grant-permissions-btn">Enable Site Access</button>
+    </div>
+
     <main class="settings-body" id="settings-group">
+      <!-- Per-Site Toggles -->
+      <section class="section">
+        <div class="section-title">Enabled Sites</div>
+        <div class="options-list">
+          <div class="option-row site-row" data-site-row="hn">
+            <div class="option-info">
+              <div class="site-title-line">
+                <span class="option-name">Hacker News</span>
+                <span class="active-pill" id="badge-hn" hidden>Current Tab</span>
+              </div>
+              <span class="option-desc">news.ycombinator.com</span>
+            </div>
+            <label class="switch-small">
+              <input type="checkbox" id="toggle-site-hn" aria-label="Enable Hacker News Dark Mode">
+              <span class="slider-small"></span>
+            </label>
+          </div>
+
+          <div class="option-row site-row" data-site-row="gdocs">
+            <div class="option-info">
+              <div class="site-title-line">
+                <span class="option-name">Google Docs</span>
+                <span class="active-pill" id="badge-gdocs" hidden>Current Tab</span>
+              </div>
+              <span class="option-desc">docs.google.com</span>
+            </div>
+            <label class="switch-small">
+              <input type="checkbox" id="toggle-site-gdocs" aria-label="Enable Google Docs Dark Mode">
+              <span class="slider-small"></span>
+            </label>
+          </div>
+
+          <div class="option-row site-row" data-site-row="x">
+            <div class="option-info">
+              <div class="site-title-line">
+                <span class="option-name">X (Twitter)</span>
+                <span class="active-pill" id="badge-x" hidden>Current Tab</span>
+              </div>
+              <span class="option-desc">x.com · twitter.com</span>
+            </div>
+            <label class="switch-small">
+              <input type="checkbox" id="toggle-site-x" aria-label="Enable X.com Dark Mode">
+              <span class="slider-small"></span>
+            </label>
+          </div>
+
+          <div class="option-row site-row" data-site-row="pg">
+            <div class="option-info">
+              <div class="site-title-line">
+                <span class="option-name">Paul Graham</span>
+                <span class="active-pill" id="badge-pg" hidden>Current Tab</span>
+              </div>
+              <span class="option-desc">paulgraham.com · Modern Reader</span>
+            </div>
+            <label class="switch-small">
+              <input type="checkbox" id="toggle-site-pg" aria-label="Enable Paul Graham Modern Reader">
+              <span class="slider-small"></span>
+            </label>
+          </div>
+
+          <div class="option-row site-row" data-site-row="gutenberg">
+            <div class="option-info">
+              <div class="site-title-line">
+                <span class="option-name">Project Gutenberg</span>
+                <span class="active-pill" id="badge-gutenberg" hidden>Current Tab</span>
+              </div>
+              <span class="option-desc">gutenberg.org · Book Reader</span>
+            </div>
+            <label class="switch-small">
+              <input type="checkbox" id="toggle-site-gutenberg" aria-label="Enable Project Gutenberg Book Reader">
+              <span class="slider-small"></span>
+            </label>
+          </div>
+        </div>
+      </section>
+
       <!-- Theme Selection -->
       <section class="section">
         <div class="section-title">Color Palette</div>
@@ -82,65 +165,103 @@
       <section class="section">
         <div class="section-title">Customization</div>
         <div class="options-list">
-          <!-- Thread Guides -->
           <div class="option-row">
             <div class="option-info">
-              <span class="option-name">Comment Thread Lines</span>
-              <span class="option-desc">Subtle vertical guides for nested replies</span>
+              <span class="option-name">Dark Document Canvas</span>
+              <span class="option-desc">Invert Google Docs paper &amp; ink to dark</span>
             </div>
             <label class="switch-small">
-              <input type="checkbox" id="toggle-guides">
+              <input type="checkbox" id="toggle-docs-canvas" aria-label="Dark Document Canvas">
               <span class="slider-small"></span>
             </label>
           </div>
 
-          <!-- Dim Visited Links -->
           <div class="option-row">
             <div class="option-info">
-              <span class="option-name">Dim Visited Stories</span>
-              <span class="option-desc">Easily spot articles you already read</span>
+              <span class="option-name">Thread Guide Lines</span>
+              <span class="option-desc">Vertical guides on HN, Docs &amp; X</span>
             </div>
             <label class="switch-small">
-              <input type="checkbox" id="toggle-dim-visited">
+              <input type="checkbox" id="toggle-guides" aria-label="Thread Guide Lines">
               <span class="slider-small"></span>
             </label>
           </div>
 
-          <!-- Apple SF Pro Typography Toggle -->
+          <div class="option-row">
+            <div class="option-info">
+              <span class="option-name">Dim Visited Links</span>
+              <span class="option-desc">Subtly dim visited links on HN &amp; X</span>
+            </div>
+            <label class="switch-small">
+              <input type="checkbox" id="toggle-dim-visited" aria-label="Dim Visited Links">
+              <span class="slider-small"></span>
+            </label>
+          </div>
+
           <div class="option-row">
             <div class="option-info">
               <span class="option-name">Apple SF Pro Typography</span>
-              <span class="option-desc">SF Pro / SF Mono vs classic Verdana</span>
+              <span class="option-desc">SF Pro / SF Mono across HN &amp; X UI</span>
             </div>
             <label class="switch-small">
-              <input type="checkbox" id="toggle-font">
+              <input type="checkbox" id="toggle-font" aria-label="Apple SF Pro Typography">
               <span class="slider-small"></span>
             </label>
           </div>
 
-          <!-- Page Width Mode -->
           <div class="option-row">
             <div class="option-info">
-              <span class="option-name">Comfortable Max-Width</span>
-              <span class="option-desc">Centers content cleanly on wide screens</span>
+              <span class="option-name">Comfortable Reading Width</span>
+              <span class="option-desc">Balanced column width on wide screens</span>
             </div>
             <label class="switch-small">
-              <input type="checkbox" id="toggle-width">
+              <input type="checkbox" id="toggle-width" aria-label="Comfortable Reading Width">
               <span class="slider-small"></span>
             </label>
           </div>
 
-          <!-- Header Style -->
           <div class="option-row">
             <div class="option-info">
-              <span class="option-name">Apple Translucent Header</span>
-              <span class="option-desc">Frosted glass dark nav bar vs classic orange</span>
+              <span class="option-name">Translucent Frosted Header</span>
+              <span class="option-desc">Blurred glass nav bar across sites</span>
             </div>
             <label class="switch-small">
-              <input type="checkbox" id="toggle-header">
+              <input type="checkbox" id="toggle-header" aria-label="Translucent Frosted Header">
               <span class="slider-small"></span>
             </label>
           </div>
+        </div>
+      </section>
+
+      <!-- Gemini Translation API (Project Gutenberg) -->
+      <section class="section">
+        <div class="section-title">Gemini Translation (Gutenberg)</div>
+        <div class="options-list" style="padding: 10px 12px; gap: 8px;">
+          <input
+            type="password"
+            id="gemini-api-key"
+            placeholder="Gemini API Key (AIza...)"
+            autocomplete="off"
+            aria-label="Gemini API Key"
+            style="width:100%;box-sizing:border-box;padding:7px 10px;border-radius:8px;border:1px solid rgba(255,255,255,0.16);background:#161617;color:#f5f5f7;font-size:12px;"
+          >
+          <div style="display:flex;gap:8px;align-items:center;">
+            <select
+              id="gemini-model"
+              aria-label="Gemini Model"
+              style="flex:1;padding:6px 8px;border-radius:8px;border:1px solid rgba(255,255,255,0.16);background:#161617;color:#f5f5f7;font-size:12px;"
+            >
+              <option value="gemini-3.8-flash">gemini-3.8-flash</option>
+              <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+              <option value="gemini-3.1-flash-lite">gemini-3.1-flash-lite</option>
+            </select>
+            <button
+              type="button"
+              id="save-gemini-btn"
+              style="padding:6px 12px;border-radius:8px;border:none;background:var(--accent-active,#2997ff);color:#fff;font-size:12px;font-weight:600;cursor:pointer;"
+            >Save</button>
+          </div>
+          <span id="gemini-status" style="font-size:11px;color:#86868b;">Stored locally in browser only.</span>
         </div>
       </section>
     </main>
@@ -149,16 +270,23 @@
     <footer class="footer">
       <div class="footer-left">
         <span class="shortcut-badge">Alt + Shift + D</span>
-        <span class="shortcut-tip">Quick Toggle</span>
+        <span class="shortcut-tip">Toggle</span>
       </div>
-      <div class="footer-right">
-        <a href="https://news.ycombinator.com" target="_blank" class="hn-link" id="open-hn">
-          Open HN &rarr;
-        </a>
-      </div>
+      <nav class="footer-links" aria-label="Quick site links">
+        <a href="https://news.ycombinator.com" target="_blank" rel="noopener noreferrer" class="site-link">HN</a>
+        <span class="footer-dot">·</span>
+        <a href="https://docs.google.com/document/" target="_blank" rel="noopener noreferrer" class="site-link">Docs</a>
+        <span class="footer-dot">·</span>
+        <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="site-link">X</a>
+        <span class="footer-dot">·</span>
+        <a href="https://paulgraham.com/articles.html" target="_blank" rel="noopener noreferrer" class="site-link">PG</a>
+        <span class="footer-dot">·</span>
+        <a href="https://www.gutenberg.org" target="_blank" rel="noopener noreferrer" class="site-link">Books</a>
+      </nav>
     </footer>
   </div>
 
+  <script src="../shared/settings.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>

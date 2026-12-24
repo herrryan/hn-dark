@@ -1,0 +1,356 @@
+/**
+ * Dark Mode Suite - X.com / Twitter Site Stylesheet (x.com, twitter.com)
+ * Themes X's React Native Web shell, feed timeline, sticky frosted header,
+ * posts, thread guides, sidebars, dialogs, and leftover light-mode atomic surfaces.
+ */
+
+/* ==========================================================================
+   1. Base Viewport, Shell, & Main Columns
+   ========================================================================== */
+
+html:not([data-dm-disabled="true"]),
+html:not([data-dm-disabled="true"]) :is(
+  body,
+  #react-root,
+  #react-root > div,
+  main[role="main"],
+  header[role="banner"]
+) {
+  background-color: var(--dm-bg-page) !important;
+  color: var(--dm-text-primary) !important;
+}
+
+html:not([data-dm-font="classic"]):not([data-dm-disabled="true"]) body {
+  font-family: var(--dm-font-family) !important;
+  -webkit-font-smoothing: antialiased !important;
+  -moz-osx-font-smoothing: grayscale !important;
+}
+
+/* Primary Timeline Column */
+html:not([data-dm-disabled="true"]) [data-testid="primaryColumn"] {
+  background-color: var(--dm-bg-main) !important;
+  border-inline: 1px solid var(--dm-border) !important;
+}
+
+/* Full / Expanded Width Option for X Timeline */
+@media (min-width: 1280px) {
+  html[data-dm-width="full"]:not([data-dm-disabled="true"]) [data-testid="primaryColumn"] {
+    max-width: 720px !important;
+  }
+}
+
+/* Right Sidebar Column */
+html:not([data-dm-disabled="true"]) [data-testid="sidebarColumn"] {
+  background-color: var(--dm-bg-page) !important;
+}
+
+/* ==========================================================================
+   2. Sticky Top Navigation Bar (Frosted Glass vs Solid)
+   ========================================================================== */
+
+html:not([data-dm-header="classic"]):not([data-dm-disabled="true"]) :is(
+  [data-testid="TopNavBar"],
+  [data-dm-x-bg="frosted"]
+) {
+  background-color: color-mix(in srgb, var(--dm-header-bg) 78%, transparent) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  border-bottom: 1px solid var(--dm-border) !important;
+}
+
+html[data-dm-header="classic"]:not([data-dm-disabled="true"]) :is(
+  [data-testid="TopNavBar"],
+  [data-dm-x-bg="frosted"]
+) {
+  background-color: var(--dm-header-bg) !important;
+  backdrop-filter: none !important;
+  border-bottom: 1px solid var(--dm-border) !important;
+}
+
+html:not([data-dm-disabled="true"]) [role="tablist"] [role="tab"]:hover {
+  background-color: color-mix(in srgb, var(--dm-bg-card) 75%, transparent) !important;
+}
+
+html:not([data-dm-disabled="true"]) [role="tablist"] [role="tab"][aria-selected="true"] span {
+  color: var(--dm-text-title) !important;
+}
+
+html:not([data-dm-disabled="true"]) [role="tablist"] [role="tab"]:not([aria-selected="true"]) span {
+  color: var(--dm-text-secondary) !important;
+}
+
+/* Active Tab Underline Indicator */
+html:not([data-dm-disabled="true"]) [role="tablist"] [role="tab"][aria-selected="true"] div[style*="rgb(29, 155, 240)"] {
+  background-color: var(--dm-accent) !important;
+}
+
+/* ==========================================================================
+   3. Left Navigation Rail & Brand Logo
+   ========================================================================== */
+
+html:not([data-dm-disabled="true"]) header[role="banner"] :is(
+  h1 a svg,
+  nav[role="navigation"] a svg
+) {
+  color: var(--dm-text-primary) !important;
+  fill: currentColor !important;
+}
+
+html:not([data-dm-disabled="true"]) header[role="banner"] nav[role="navigation"] a span {
+  color: var(--dm-text-primary) !important;
+}
+
+html:not([data-dm-font="classic"]):not([data-dm-disabled="true"]) header[role="banner"] nav[role="navigation"] a span {
+  font-family: var(--dm-font-family) !important;
+  letter-spacing: -0.012em !important;
+}
+
+html:not([data-dm-disabled="true"]) header[role="banner"] nav[role="navigation"] a:hover > div {
+  background-color: var(--dm-bg-card) !important;
+}
+
+/* Primary Post / Reply CTA Buttons */
+html:not([data-dm-disabled="true"]) :is(
+  [data-testid="SideNav_NewTweet_Button"],
+  [data-testid="tweetButtonInline"],
+  [data-testid="tweetButton"]
+) {
+  background-color: var(--dm-accent) !important;
+  border-color: transparent !important;
+}
+
+html:not([data-dm-disabled="true"]) :is(
+  [data-testid="SideNav_NewTweet_Button"],
+  [data-testid="tweetButtonInline"],
+  [data-testid="tweetButton"]
+) :is(span, svg) {
+  color: var(--dm-accent-contrast) !important;
+}
+
+/* Account Switcher Pill at Bottom of Left Rail */
+html:not([data-dm-disabled="true"]) [data-testid="SideNav_AccountSwitcher_Button"]:hover {
+  background-color: var(--dm-bg-card) !important;
+}
+
+/* ==========================================================================
+   4. Timeline Feed Cells, Posts, Quotes, & Link Cards
+   ========================================================================== */
+
+html:not([data-dm-disabled="true"]) [data-testid="cellInnerDiv"] {
+  background-color: transparent !important;
+  border-bottom: 1px solid var(--dm-border) !important;
+}
+
+html:not([data-dm-disabled="true"]) article[data-testid="tweet"] {
+  background-color: transparent !important;
+  transition: background-color 0.15s ease;
+}
+
+html:not([data-dm-disabled="true"]) article[data-testid="tweet"]:hover {
+  background-color: color-mix(in srgb, var(--dm-bg-card) 60%, transparent) !important;
+}
+
+/* Post Body Typography */
+html:not([data-dm-disabled="true"]) [data-testid="tweetText"] {
+  color: var(--dm-text-primary) !important;
+  line-height: 1.52 !important;
+}
+
+html:not([data-dm-font="classic"]):not([data-dm-disabled="true"]) [data-testid="tweetText"] {
+  font-family: var(--dm-font-family) !important;
+  letter-spacing: -0.01em !important;
+}
+
+html:not([data-dm-disabled="true"]) [data-testid="tweetText"] span {
+  color: inherit !important;
+}
+
+/* Hashtags, @Mentions, & External Links inside Post Text */
+html:not([data-dm-disabled="true"]) [data-testid="tweetText"] a {
+  color: var(--dm-accent) !important;
+  text-decoration: none !important;
+}
+
+html:not([data-dm-disabled="true"]) [data-testid="tweetText"] a:hover {
+  text-decoration: underline !important;
+}
+
+html:not([data-dm-dim-visited="false"]):not([data-dm-disabled="true"]) [data-testid="tweetText"] a:visited {
+  color: var(--dm-text-visited) !important;
+}
+
+/* Author Name, @Handle, & Timestamp */
+html:not([data-dm-disabled="true"]) [data-testid="User-Name"] a:first-of-type span {
+  color: var(--dm-text-title) !important;
+}
+
+html:not([data-dm-disabled="true"]) :is(
+  [data-testid="User-Name"] a[tabindex="-1"] span,
+  article[data-testid="tweet"] time,
+  [data-testid="socialContext"]
+) {
+  color: var(--dm-text-secondary) !important;
+}
+
+/* Conversation Reply Thread Connector Lines */
+html:not([data-dm-disabled="true"]) [data-dm-x-thread-line="true"] {
+  background-color: var(--dm-thread-line) !important;
+}
+
+html[data-dm-guides="false"]:not([data-dm-disabled="true"]) [data-dm-x-thread-line="true"] {
+  opacity: 0 !important;
+}
+
+/* Embedded Quote Posts & Link Preview Cards */
+html:not([data-dm-disabled="true"]) :is(
+  article[data-testid="tweet"] div[role="link"]:has([data-testid="User-Name"]),
+  [data-testid="card.wrapper"]
+) {
+  background-color: var(--dm-bg-card) !important;
+  border: 1px solid var(--dm-border) !important;
+  border-radius: 12px !important;
+}
+
+html:not([data-dm-disabled="true"]) :is(
+  [data-testid="card.layoutLarge.detail"],
+  [data-testid="card.layoutSmall.detail"]
+) {
+  background-color: var(--dm-bg-card) !important;
+  color: var(--dm-text-primary) !important;
+}
+
+/* Post Action Bar (Reply, Repost, Like, Bookmark, Analytics, Share) */
+html:not([data-dm-disabled="true"]) article[data-testid="tweet"] [role="group"] button:not([data-testid="unlike"]):not([data-testid="unretweet"]):not([data-testid="removeBookmark"]) :is(span, svg) {
+  color: var(--dm-text-secondary) !important;
+}
+
+html:not([data-dm-disabled="true"]) article[data-testid="tweet"] [role="group"] button[data-testid="reply"]:hover :is(span, svg) {
+  color: var(--dm-accent) !important;
+}
+
+html:not([data-dm-disabled="true"]) article[data-testid="tweet"] [role="group"] button[data-testid="retweet"]:hover :is(span, svg) {
+  color: #30d158 !important;
+}
+
+html:not([data-dm-disabled="true"]) article[data-testid="tweet"] [role="group"] button[data-testid="like"]:hover :is(span, svg) {
+  color: #ff375f !important;
+}
+
+html:not([data-dm-disabled="true"]) article[data-testid="tweet"] [role="group"] button[data-testid="bookmark"]:hover :is(span, svg) {
+  color: var(--dm-accent) !important;
+}
+
+/* Code / Monospace Blocks in X Articles & Posts */
+html:not([data-dm-disabled="true"]) :is(pre, code) {
+  background-color: var(--dm-code-bg) !important;
+  color: var(--dm-accent-secondary) !important;
+  border: 1px solid var(--dm-code-border) !important;
+  font-family: var(--dm-font-code) !important;
+  border-radius: 8px !important;
+}
+
+/* ==========================================================================
+   5. Right Sidebar: Search Input, Trends, & Recommendations
+   ========================================================================== */
+
+html:not([data-dm-disabled="true"]) :is(
+  [data-testid="sidebarColumn"] form[role="search"] > div > div,
+  [data-testid="SearchBox_Search_Input_label"]
+) {
+  background-color: var(--dm-input-bg) !important;
+  border: 1px solid var(--dm-border) !important;
+}
+
+html:not([data-dm-disabled="true"]) input[data-testid="SearchBox_Search_Input"] {
+  color: var(--dm-text-primary) !important;
+  background-color: transparent !important;
+}
+
+html:not([data-dm-disabled="true"]) input[data-testid="SearchBox_Search_Input"]::placeholder {
+  color: var(--dm-text-muted) !important;
+}
+
+/* Right Sidebar Cards (Subscribe, What's Happening, Who to Follow) */
+html:not([data-dm-disabled="true"]) :is(
+  [data-testid="sidebarColumn"] aside,
+  [data-testid="sidebarColumn"] section:has([data-testid="trend"], [data-testid="UserCell"])
+) {
+  background-color: var(--dm-bg-card) !important;
+  border: 1px solid var(--dm-border) !important;
+  border-radius: 14px !important;
+}
+
+html:not([data-dm-disabled="true"]) :is(
+  [data-testid="trend"]:hover,
+  [data-testid="UserCell"]:hover
+) {
+  background-color: var(--dm-bg-elevated) !important;
+}
+
+/* High-Contrast Follow Button Pill */
+html:not([data-dm-disabled="true"]) button[data-testid$="-follow"] {
+  background-color: var(--dm-text-primary) !important;
+  border-color: transparent !important;
+}
+
+html:not([data-dm-disabled="true"]) button[data-testid$="-follow"] span {
+  color: var(--dm-bg-page) !important;
+}
+
+/* ==========================================================================
+   6. Composer, Modals, Menus, HoverCards, & DM Drawer
+   ========================================================================== */
+
+html:not([data-dm-disabled="true"]) :is(
+  [role="dialog"],
+  [role="menu"],
+  [data-testid="Dropdown"],
+  [data-testid="HoverCard"],
+  [data-testid="TypeaheadResults"],
+  [data-testid="DMDrawer"]
+) {
+  background-color: var(--dm-bg-card) !important;
+  color: var(--dm-text-primary) !important;
+  border: 1px solid var(--dm-border-light) !important;
+  box-shadow: var(--dm-shadow) !important;
+}
+
+html:not([data-dm-disabled="true"]) [data-testid="mask"] {
+  background-color: rgba(0, 0, 0, 0.65) !important;
+  backdrop-filter: blur(4px);
+}
+
+html:not([data-dm-disabled="true"]) :is(
+  [data-testid^="tweetTextarea_"],
+  [data-testid="dmComposerTextInput"]
+) {
+  color: var(--dm-text-primary) !important;
+}
+
+html:not([data-dm-disabled="true"]) [role="menuitem"]:hover {
+  background-color: var(--dm-bg-elevated) !important;
+}
+
+/* ==========================================================================
+   7. Normalized Light-Mode Atomic Surfaces (Tagged by x-observer.js)
+   ========================================================================== */
+
+html:not([data-dm-disabled="true"]) [data-dm-x-bg="surface"] {
+  background-color: var(--dm-bg-main) !important;
+}
+
+html:not([data-dm-disabled="true"]) [data-dm-x-bg="card"] {
+  background-color: var(--dm-bg-card) !important;
+}
+
+html:not([data-dm-disabled="true"]) [data-dm-x-border="true"] {
+  border-color: var(--dm-border) !important;
+}
+
+html:not([data-dm-disabled="true"]) [data-dm-x-text="primary"] {
+  color: var(--dm-text-primary) !important;
+}
+
+html:not([data-dm-disabled="true"]) [data-dm-x-text="secondary"] {
+  color: var(--dm-text-secondary) !important;
+}

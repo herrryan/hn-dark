@@ -1,75 +1,168 @@
 /**
- * Hacker News Dark Mode - Content Script
- * Runs at document_start to apply Apple-inspired dark theme settings instantaneously without FOUC.
+ * Dark Mode Suite - Content Script
+ * Runs at document_start across Hacker News, Google Docs, and X.com
+ * to apply unified Apple-inspired dark theme settings with Zero-FOUC.
  */
 
 (() => {
   'use strict';
 
-  // Default configuration (Apple website dark theme defaults)
-  const DEFAULT_SETTINGS = {
-    enabled: true,
-    theme: 'apple',         // apple, charcoal, oled, nord, warm
-    accent: 'blue',         // blue, orange, cyan, emerald, purple, monochrome
-    font: 'apple',          // apple, classic
-    maxWidth: 'comfortable',// comfortable, full
-    commentGuides: true,    // boolean
-    headerStyle: 'dark',    // dark, classic
-    dimVisited: true        // boolean
-  };
+  if (globalThis.__darkModeContentInitialized) {
+    if (typeof globalThis.__darkModeReapply === 'function') {
+      globalThis.__darkModeReapply();
+    }
+    return;
+  }
+  globalThis.__darkModeContentInitialized = true;
+
+  const {
+    DEFAULT_SETTINGS,
+    detectSiteFromLocation,
+    isSiteActive,
+    loadSettings
+  } = globalThis.DarkModeConfig;
+
+  const currentSite = detectSiteFromLocation(
+    window.location.hostname,
+    window.location.pathname
+  );
+
+  // Exit cleanly if injected on an excluded path
+  if (!currentSite) return;
+
+  let desiredActiveState = true;
 
   /**
-   * Applies dark mode preferences directly to <html> element dataset/attributes.
-   * Modifies only documentElement attributes so CSS rules instantly take effect.
+   * Synchronizes <meta name="color-scheme"> in <head> for native browser UI adaptation.
+   */
+  function syncColorSchemeMeta(isDarkActive) {
+    const head = document.head;
+    if (!head) return;
+
+    let meta = head.querySelector('meta[data-dm-color-scheme="true"]');
+    if (isDarkActive) {
+      if (!meta) {
+        meta = document.createElement('meta');
+        meta.name = 'color-scheme';
+        meta.setAttribute('data-dm-color-scheme', 'true');
+        head.prepend(meta);
+      }
+      meta.content = 'dark light';
+    } else if (meta) {
+      meta.remove();
+    }
+  }
+
+  /**
+   * Synchronizes Google Docs' native dark-mode classes (.docsDarkMode & .modeElementsDark)
+   * on <html> and <body> so Google's dark SVG sprite icons and GM3 dark variables activate.
+   */
+  function syncGoogleDocsClasses(isDarkActive) {
+    if (currentSite !== 'gdocs') return;
+
+    const targets = [document.documentElement, document.body].filter(Boolean);
+    for (const el of targets) {
+      if (isDarkActive) {
+        if (!el.classList.contains('docsDarkMode')) {
+          el.classList.add('docsDarkMode');
+        }
+        if (!el.classList.contains('modeElementsDark')) {
+          el.classList.add('modeElementsDark');
+        }
+      } else {
+        el.classList.remove('docsDarkMode', 'modeElementsDark');
+      }
+    }
+  }
+
+  /**
+   * Applies dark mode preferences directly to <html> (and Google Docs classes).
    */
   function applySettings(settings) {
     const docEl = document.documentElement;
     if (!docEl) return;
 
-    if (settings.enabled === false) {
-      docEl.setAttribute('data-hn-dark', 'disabled');
+    docEl.setAttribute('data-dm-site', currentSite);
+
+    const active = isSiteActive(settings, currentSite);
+    desiredActiveState = active;
+
+    if (!active) {
+      docEl.setAttribute('data-dm-disabled', 'true');
     } else {
-      docEl.removeAttribute('data-hn-dark');
+      docEl.removeAttribute('data-dm-disabled');
     }
 
-    docEl.setAttribute('data-hn-theme', settings.theme || DEFAULT_SETTINGS.theme);
-    docEl.setAttribute('data-hn-accent', settings.accent || DEFAULT_SETTINGS.accent);
-    docEl.setAttribute('data-hn-font', settings.font || DEFAULT_SETTINGS.font);
-    docEl.setAttribute('data-hn-width', settings.maxWidth || DEFAULT_SETTINGS.maxWidth);
-    docEl.setAttribute('data-hn-guides', settings.commentGuides === false ? 'false' : 'true');
-    docEl.setAttribute('data-hn-header', settings.headerStyle || DEFAULT_SETTINGS.headerStyle);
-    docEl.setAttribute('data-hn-dim-visited', settings.dimVisited === false ? 'false' : 'true');
+    docEl.setAttribute('data-dm-theme', settings.theme || DEFAULT_SETTINGS.theme);
+    docEl.setAttribute('data-dm-accent', settings.accent || DEFAULT_SETTINGS.accent);
+    docEl.setAttribute('data-dm-font', settings.font || DEFAULT_SETTINGS.font);
+    docEl.setAttribute('data-dm-width', settings.maxWidth || DEFAULT_SETTINGS.maxWidth);
+    docEl.setAttribute('data-dm-guides', settings.commentGuides === false ? 'false' : 'true');
+    docEl.setAttribute('data-dm-header', settings.headerStyle || DEFAULT_SETTINGS.headerStyle);
+    docEl.setAttribute('data-dm-dim-visited', settings.dimVisited === false ? 'false' : 'true');
+    docEl.setAttribute(
+      'data-dm-docs-canvas',
+      settings.docsInvertCanvas === false ? 'light' : 'dark'
+    );
+
+    syncGoogleDocsClasses(active);
+    syncColorSchemeMeta(active);
   }
 
   /**
-   * Retrieves user preferences from chrome.storage.sync with fallback to local.
+   * Keeps Google Docs <body> classes attached if Docs scripts reset body.className at boot.
    */
-  async function loadSettings() {
-    try {
-      const storageArea = chrome.storage.sync || chrome.storage.local;
-      const stored = await storageArea.get(DEFAULT_SETTINGS);
-      return { ...DEFAULT_SETTINGS, ...stored };
-    } catch (err) {
-      console.warn('[HN Dark Mode] Could not load settings, using defaults:', err);
-      return DEFAULT_SETTINGS;
-    }
+  function observeGoogleDocsBody() {
+    if (currentSite !== 'gdocs' || !document.body) return;
+
+    syncGoogleDocsClasses(desiredActiveState);
+
+    const bodyObserver = new MutationObserver(() => {
+      syncGoogleDocsClasses(desiredActiveState);
+    });
+    bodyObserver.observe(document.body, {
+      attributes: true,
+      attributeFilter: ['class']
+    });
   }
 
   /**
-   * Initialize theme configuration immediately at document_start.
+   * Initializes theme configuration immediately at document_start.
    */
   async function init() {
+    if (document.documentElement) {
+      document.documentElement.setAttribute('data-dm-site', currentSite);
+      syncGoogleDocsClasses(true);
+    }
+
     const settings = await loadSettings();
     applySettings(settings);
+
+    if (document.body) {
+      observeGoogleDocsBody();
+    } else {
+      document.addEventListener(
+        'DOMContentLoaded',
+        () => {
+          syncColorSchemeMeta(desiredActiveState);
+          observeGoogleDocsBody();
+        },
+        { once: true }
+      );
+    }
   }
 
-  // Execute initialization immediately
+  globalThis.__darkModeReapply = async () => {
+    const settings = await loadSettings();
+    applySettings(settings);
+  };
+
   init();
 
   /**
-   * Listen for real-time changes from the extension popup or background worker.
+   * Listen for real-time changes from the extension popup or service worker.
    */
-  chrome.storage.onChanged.addListener((changes, areaName) => {
+  chrome.storage.onChanged.addListener((_changes, areaName) => {
     if (areaName !== 'sync' && areaName !== 'local') return;
 
     (async () => {
@@ -77,24 +170,31 @@
         const currentSettings = await loadSettings();
         applySettings(currentSettings);
       } catch (err) {
-        console.error('[HN Dark Mode] Error updating settings:', err);
+        console.error('[Dark Mode] Error updating settings:', err);
       }
     })();
   });
 
   /**
-   * Listen for direct runtime messages (e.g., status query or instant toggle).
+   * Listen for direct runtime messages from popup or service worker.
    */
-  chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-    if (message.type === 'GET_THEME_STATUS') {
-      const isDark = !document.documentElement.hasAttribute('data-hn-dark');
-      sendResponse({ success: true, active: isDark });
+  chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
+    if (message?.type === 'GET_THEME_STATUS') {
+      const installed =
+        document.documentElement?.getAttribute('data-dm-site') === currentSite;
+      const isDark = !document.documentElement?.hasAttribute('data-dm-disabled');
+      sendResponse({
+        success: true,
+        installed,
+        site: currentSite,
+        active: isDark
+      });
       return false;
     }
 
-    if (message.type === 'APPLY_SETTINGS') {
+    if (message?.type === 'APPLY_SETTINGS' && message.settings) {
       applySettings(message.settings);
-      sendResponse({ success: true });
+      sendResponse({ success: true, site: currentSite });
       return false;
     }
 

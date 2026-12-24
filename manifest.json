@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Hacker News Dark Mode",
-  "version": "1.0.0",
-  "description": "Clean, customizable dark mode theme for Hacker News (news.ycombinator.com) with zero flash of unstyled content.",
+  "name": "Dark Mode for HN, Docs, X, Paul Graham & Gutenberg",
+  "version": "1.3.0",
+  "description": "Customizable dark mode and modern reader for Hacker News, Google Docs, X.com, Paul Graham, and Project Gutenberg with zero white flash.",
   "icons": {
     "16": "icons/icon-16.png",
     "48": "icons/icon-48.png",
@@ -15,7 +15,7 @@
       "48": "icons/icon-48.png",
       "128": "icons/icon-128.png"
     },
-    "default_title": "Hacker News Dark Mode"
+    "default_title": "Dark Mode for HN, Docs, X & Paul Graham"
   },
   "background": {
     "service_worker": "background/service-worker.js"
@@ -23,16 +23,55 @@
   "content_scripts": [
     {
       "matches": ["https://news.ycombinator.com/*"],
-      "css": ["content/dark-theme.css"],
-      "js": ["content/content.js"],
+      "css": ["content/tokens.css", "content/sites/hn.css"],
+      "js": ["shared/settings.js", "content/content.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://docs.google.com/*"],
+      "exclude_matches": [
+        "https://docs.google.com/spreadsheets/*",
+        "https://docs.google.com/presentation/*",
+        "https://docs.google.com/forms/*",
+        "https://docs.google.com/drawings/*"
+      ],
+      "css": ["content/tokens.css", "content/sites/gdocs.css"],
+      "js": ["shared/settings.js", "content/content.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://x.com/*", "https://twitter.com/*"],
+      "css": ["content/tokens.css", "content/sites/x.css"],
+      "js": ["shared/settings.js", "content/content.js", "content/sites/x-observer.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://paulgraham.com/*", "https://www.paulgraham.com/*"],
+      "css": ["content/tokens.css", "content/sites/pg.css"],
+      "js": ["shared/settings.js", "content/content.js", "content/sites/pg-reader.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://gutenberg.org/*", "https://www.gutenberg.org/*"],
+      "css": ["content/tokens.css", "content/sites/gutenberg.css"],
+      "js": ["shared/settings.js", "content/content.js", "content/sites/gutenberg-reader.js"],
       "run_at": "document_start"
     }
   ],
   "permissions": [
-    "storage"
+    "storage",
+    "scripting"
   ],
   "host_permissions": [
-    "https://news.ycombinator.com/*"
+    "https://news.ycombinator.com/*",
+    "https://docs.google.com/*",
+    "https://x.com/*",
+    "https://twitter.com/*",
+    "https://paulgraham.com/*",
+    "https://www.paulgraham.com/*",
+    "https://gutenberg.org/*",
+    "https://www.gutenberg.org/*",
+    "https://generativelanguage.googleapis.com/*"
   ],
   "commands": {
     "toggle_theme": {
@@ -40,7 +79,7 @@
         "default": "Alt+Shift+D",
         "mac": "Alt+Shift+D"
       },
-      "description": "Toggle Hacker News Dark Mode on/off"
+      "description": "Toggle Dark Mode on/off"
     }
   }
 }

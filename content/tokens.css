@@ -1,0 +1,240 @@
+/**
+ * Dark Mode Suite - Shared Apple Design System & Color Tokens
+ * Defines unified custom properties across Hacker News, Google Docs, and X.com.
+ * Zero-FOUC architecture: active immediately at document_start unless disabled.
+ */
+
+html:not([data-dm-disabled="true"]) {
+  /* Default Palette: Apple Dark (apple.com signature dark palette) */
+  --dm-bg-page: #000000;
+  --dm-bg-main: #161617;
+  --dm-bg-card: #1d1d1f;
+  --dm-bg-elevated: #242426;
+  --dm-header-bg: #161617;
+  --dm-header-text: #f5f5f7;
+  --dm-text-primary: #f5f5f7;
+  --dm-text-secondary: #86868b;
+  --dm-text-muted: #6e6e73;
+  --dm-text-title: #f5f5f7;
+  --dm-text-visited: #86868b;
+  --dm-border: rgba(255, 255, 255, 0.12);
+  --dm-border-light: rgba(255, 255, 255, 0.18);
+  --dm-input-bg: #1d1d1f;
+  --dm-code-bg: #1d1d1f;
+  --dm-code-border: #333336;
+  --dm-thread-line: rgba(255, 255, 255, 0.12);
+  --dm-shadow: 0 8px 32px rgba(0, 0, 0, 0.55);
+  --dm-scrollbar-thumb: rgba(255, 255, 255, 0.22);
+  --dm-scrollbar-track: transparent;
+
+  /* Calibrated Google Docs <canvas> inversion filter */
+  --dm-docs-canvas-filter: invert(0.91) hue-rotate(180deg) contrast(1.03);
+
+  /* Apple Official Typography Stack */
+  --dm-font-family: "SF Pro Text", "SF Pro Display", "SF Pro Icons", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --dm-font-code: "SF Mono", SFMono-Regular, ui-monospace, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+  /* Default Accent: Apple Blue (#2997ff) */
+  --dm-accent: #2997ff;
+  --dm-accent-hover: #70baff;
+  --dm-accent-secondary: #64d2ff;
+  --dm-accent-dim: rgba(41, 151, 255, 0.15);
+  --dm-accent-contrast: #ffffff;
+
+  /* Native browser UI adaptation */
+  color-scheme: dark;
+  accent-color: var(--dm-accent);
+  scrollbar-width: thin;
+  scrollbar-color: var(--dm-scrollbar-thumb) var(--dm-scrollbar-track);
+}
+
+/* ==========================================================================
+   Palette Variations
+   ========================================================================== */
+
+/* Apple Dark */
+html[data-dm-theme="apple"]:not([data-dm-disabled="true"]) {
+  --dm-bg-page: #000000;
+  --dm-bg-main: #161617;
+  --dm-bg-card: #1d1d1f;
+  --dm-bg-elevated: #242426;
+  --dm-header-bg: #161617;
+  --dm-header-text: #f5f5f7;
+  --dm-text-primary: #f5f5f7;
+  --dm-text-secondary: #86868b;
+  --dm-text-muted: #6e6e73;
+  --dm-text-title: #f5f5f7;
+  --dm-text-visited: #86868b;
+  --dm-border: rgba(255, 255, 255, 0.12);
+  --dm-border-light: rgba(255, 255, 255, 0.18);
+  --dm-input-bg: #1d1d1f;
+  --dm-code-bg: #1d1d1f;
+  --dm-code-border: #333336;
+  --dm-thread-line: rgba(255, 255, 255, 0.12);
+  --dm-shadow: 0 8px 32px rgba(0, 0, 0, 0.55);
+  --dm-docs-canvas-filter: invert(0.91) hue-rotate(180deg) contrast(1.03);
+}
+
+/* Charcoal Zinc */
+html[data-dm-theme="charcoal"]:not([data-dm-disabled="true"]) {
+  --dm-bg-page: #121214;
+  --dm-bg-main: #18181b;
+  --dm-bg-card: #202024;
+  --dm-bg-elevated: #27272c;
+  --dm-header-bg: #1c1c20;
+  --dm-header-text: #e4e4e7;
+  --dm-text-primary: #f4f4f5;
+  --dm-text-secondary: #a1a1aa;
+  --dm-text-muted: #71717a;
+  --dm-text-title: #fafafa;
+  --dm-text-visited: #94a3b8;
+  --dm-border: #27272a;
+  --dm-border-light: #3f3f46;
+  --dm-input-bg: #121214;
+  --dm-code-bg: #0e0e10;
+  --dm-code-border: #2e2e36;
+  --dm-thread-line: rgba(255, 255, 255, 0.11);
+  --dm-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+  --dm-docs-canvas-filter: invert(0.90) hue-rotate(180deg) contrast(1.02);
+}
+
+/* OLED Pitch Black */
+html[data-dm-theme="oled"]:not([data-dm-disabled="true"]) {
+  --dm-bg-page: #000000;
+  --dm-bg-main: #050505;
+  --dm-bg-card: #0c0c0e;
+  --dm-bg-elevated: #141417;
+  --dm-header-bg: #0e0e10;
+  --dm-header-text: #ffffff;
+  --dm-text-primary: #f4f4f5;
+  --dm-text-secondary: #9ca3af;
+  --dm-text-muted: #64748b;
+  --dm-text-title: #ffffff;
+  --dm-text-visited: #6b7280;
+  --dm-border: #1a1a1e;
+  --dm-border-light: #27272a;
+  --dm-input-bg: #000000;
+  --dm-code-bg: #08080a;
+  --dm-code-border: #222227;
+  --dm-thread-line: rgba(255, 255, 255, 0.15);
+  --dm-shadow: none;
+  --dm-docs-canvas-filter: invert(1) hue-rotate(180deg);
+}
+
+/* Nord Arctic Slate */
+html[data-dm-theme="nord"]:not([data-dm-disabled="true"]) {
+  --dm-bg-page: #1e222a;
+  --dm-bg-main: #242933;
+  --dm-bg-card: #2e3440;
+  --dm-bg-elevated: #363d4c;
+  --dm-header-bg: #2d3340;
+  --dm-header-text: #eceff4;
+  --dm-text-primary: #eceff4;
+  --dm-text-secondary: #d8dee9;
+  --dm-text-muted: #7b88a1;
+  --dm-text-title: #eceff4;
+  --dm-text-visited: #81a1c1;
+  --dm-border: #383e4a;
+  --dm-border-light: #4c566a;
+  --dm-input-bg: #1e222a;
+  --dm-code-bg: #1b1e25;
+  --dm-code-border: #3b4252;
+  --dm-thread-line: rgba(136, 192, 208, 0.18);
+  --dm-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+  --dm-docs-canvas-filter: invert(0.86) hue-rotate(180deg) sepia(0.08) hue-rotate(175deg);
+}
+
+/* Warm Coffee / Espresso */
+html[data-dm-theme="warm"]:not([data-dm-disabled="true"]) {
+  --dm-bg-page: #191614;
+  --dm-bg-main: #231f1c;
+  --dm-bg-card: #2d2824;
+  --dm-bg-elevated: #37312c;
+  --dm-header-bg: #2b2521;
+  --dm-header-text: #f5f5f7;
+  --dm-text-primary: #f5f0eb;
+  --dm-text-secondary: #c7beaf;
+  --dm-text-muted: #8c8273;
+  --dm-text-title: #fdfbf7;
+  --dm-text-visited: #9e8e7c;
+  --dm-border: #3d352e;
+  --dm-border-light: #52473e;
+  --dm-input-bg: #191614;
+  --dm-code-bg: #141210;
+  --dm-code-border: #383029;
+  --dm-thread-line: rgba(245, 240, 235, 0.14);
+  --dm-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  --dm-docs-canvas-filter: invert(0.87) hue-rotate(180deg) sepia(0.12);
+}
+
+/* ==========================================================================
+   Accent Variations (Apple System Palette)
+   ========================================================================== */
+
+html[data-dm-accent="blue"]:not([data-dm-disabled="true"]) {
+  --dm-accent: #2997ff;
+  --dm-accent-hover: #70baff;
+  --dm-accent-secondary: #64d2ff;
+  --dm-accent-dim: rgba(41, 151, 255, 0.15);
+  --dm-accent-contrast: #ffffff;
+}
+
+html[data-dm-accent="orange"]:not([data-dm-disabled="true"]) {
+  --dm-accent: #ff9f0a;
+  --dm-accent-hover: #ffb340;
+  --dm-accent-secondary: #ffc078;
+  --dm-accent-dim: rgba(255, 159, 10, 0.15);
+  --dm-accent-contrast: #000000;
+}
+
+html[data-dm-accent="cyan"]:not([data-dm-disabled="true"]) {
+  --dm-accent: #64d2ff;
+  --dm-accent-hover: #8fe0ff;
+  --dm-accent-secondary: #b3ecff;
+  --dm-accent-dim: rgba(100, 210, 255, 0.15);
+  --dm-accent-contrast: #000000;
+}
+
+html:is([data-dm-accent="emerald"], [data-dm-accent="green"]):not([data-dm-disabled="true"]) {
+  --dm-accent: #30d158;
+  --dm-accent-hover: #34c759;
+  --dm-accent-secondary: #6ee7b7;
+  --dm-accent-dim: rgba(48, 209, 88, 0.15);
+  --dm-accent-contrast: #000000;
+}
+
+html[data-dm-accent="purple"]:not([data-dm-disabled="true"]) {
+  --dm-accent: #bf5af2;
+  --dm-accent-hover: #d07eff;
+  --dm-accent-secondary: #da8fff;
+  --dm-accent-dim: rgba(191, 90, 242, 0.15);
+  --dm-accent-contrast: #ffffff;
+}
+
+html[data-dm-accent="monochrome"]:not([data-dm-disabled="true"]) {
+  --dm-accent: #f5f5f7;
+  --dm-accent-hover: #ffffff;
+  --dm-accent-secondary: #86868b;
+  --dm-accent-dim: rgba(255, 255, 255, 0.12);
+  --dm-accent-contrast: #000000;
+}
+
+/* ==========================================================================
+   Legacy WebKit Scrollbar Fallback
+   ========================================================================== */
+
+@supports not (scrollbar-color: auto) {
+  html:not([data-dm-disabled="true"]) ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  html:not([data-dm-disabled="true"]) ::-webkit-scrollbar-track {
+    background: var(--dm-scrollbar-track);
+  }
+
+  html:not([data-dm-disabled="true"]) ::-webkit-scrollbar-thumb {
+    background: var(--dm-scrollbar-thumb);
+    border-radius: 4px;
+  }
+}

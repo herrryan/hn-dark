@@ -1,0 +1,488 @@
+/**
+ * Dark Mode Suite - Hacker News Site Stylesheet (news.ycombinator.com)
+ * Consumes shared --dm-* tokens from content/tokens.css.
+ */
+
+html[data-dm-font="classic"]:not([data-dm-disabled="true"]) {
+  --dm-font-family: Verdana, Geneva, sans-serif;
+  letter-spacing: normal !important;
+}
+
+/* ==========================================================================
+   Base Structure & Layout
+   ========================================================================== */
+
+html:not([data-dm-disabled="true"]) {
+  background-color: var(--dm-bg-page) !important;
+}
+
+html:not([data-dm-disabled="true"]) body {
+  background-color: var(--dm-bg-page) !important;
+  color: var(--dm-text-secondary) !important;
+  font-family: var(--dm-font-family) !important;
+  -webkit-font-smoothing: antialiased !important;
+  -moz-osx-font-smoothing: grayscale !important;
+  text-rendering: optimizeLegibility !important;
+  letter-spacing: -0.011em !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  transition: background-color 0.2s cubic-bezier(0.25, 0.1, 0.25, 1), color 0.2s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+/* Main Container Card (#hnmain) */
+html:not([data-dm-disabled="true"]) #hnmain {
+  background-color: var(--dm-bg-main) !important;
+  border: 1px solid var(--dm-border) !important;
+  border-top: none !important;
+  box-shadow: var(--dm-shadow) !important;
+  font-family: var(--dm-font-family) !important;
+  transition: background-color 0.2s cubic-bezier(0.25, 0.1, 0.25, 1), border-color 0.2s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+/* Comfortable Width Mode (Default: Apple centered reading column) */
+html:not([data-dm-width="full"]):not([data-dm-disabled="true"]) #hnmain {
+  max-width: 1050px !important;
+  width: 90% !important;
+  margin: 18px auto !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+}
+
+/* Full Width (Classic 85%) Mode */
+html[data-dm-width="full"]:not([data-dm-disabled="true"]) #hnmain {
+  width: 85% !important;
+  max-width: none !important;
+  margin: 0 auto !important;
+  border-radius: 0 !important;
+}
+
+/* Table cells base typography */
+html:not([data-dm-disabled="true"]) td {
+  font-family: var(--dm-font-family) !important;
+  color: var(--dm-text-secondary) !important;
+}
+
+/* ==========================================================================
+   Header Bar (Apple Translucent Frosted Glass Style)
+   ========================================================================== */
+
+html:not([data-dm-header="classic"]):not([data-dm-disabled="true"]) td[bgcolor="#ff6600"] {
+  background-color: var(--dm-header-bg) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  border-bottom: 1px solid var(--dm-border) !important;
+  padding: 6px 10px !important;
+}
+
+html[data-dm-header="classic"]:not([data-dm-disabled="true"]) td[bgcolor="#ff6600"] {
+  background-color: #ff6600 !important;
+  border-bottom: none !important;
+  padding: 3px !important;
+}
+
+html:not([data-dm-disabled="true"]) .pagetop {
+  font-family: var(--dm-font-family) !important;
+  color: var(--dm-header-text) !important;
+  font-size: 13px !important;
+  letter-spacing: -0.01em !important;
+}
+
+html:not([data-dm-header="classic"]):not([data-dm-disabled="true"]) .pagetop a:is(:link, :visited) {
+  color: var(--dm-header-text) !important;
+  opacity: 0.85 !important;
+  padding: 3px 6px !important;
+  border-radius: 6px !important;
+  text-decoration: none !important;
+  transition: opacity 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+html:not([data-dm-header="classic"]):not([data-dm-disabled="true"]) .pagetop a:hover {
+  opacity: 1 !important;
+  color: var(--dm-accent) !important;
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  text-decoration: none !important;
+}
+
+html:not([data-dm-disabled="true"]) td[bgcolor="#ff6600"] img[src*="y18"] {
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  border-radius: 5px !important;
+}
+
+html:not([data-dm-header="classic"]):not([data-dm-disabled="true"]) .hnname a {
+  color: var(--dm-accent) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.015em !important;
+  text-decoration: none !important;
+}
+
+html:not([data-dm-disabled="true"]) .topsel a:is(:link, :visited) {
+  color: var(--dm-accent) !important;
+  font-weight: 600 !important;
+  opacity: 1 !important;
+}
+
+/* ==========================================================================
+   Story Items & Links
+   ========================================================================== */
+
+html:not([data-dm-disabled="true"]) .rank {
+  color: var(--dm-text-muted) !important;
+  font-family: var(--dm-font-family) !important;
+  font-size: 9.5pt !important;
+  letter-spacing: -0.01em !important;
+}
+
+html:not([data-dm-disabled="true"]) :is(.title, .titleline a) {
+  color: var(--dm-text-title) !important;
+  font-family: var(--dm-font-family) !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.015em !important;
+  line-height: 1.44 !important;
+  text-decoration: none !important;
+  transition: color 0.15s ease;
+}
+
+html:not([data-dm-disabled="true"]) .titleline a:hover {
+  color: var(--dm-accent) !important;
+  text-decoration: none !important;
+}
+
+html:not([data-dm-dim-visited="false"]):not([data-dm-disabled="true"]) .titleline a:visited {
+  color: var(--dm-text-visited) !important;
+}
+
+html:not([data-dm-disabled="true"]) :is(.sitebit, .sitebit a, .sitestr) {
+  color: var(--dm-text-muted) !important;
+  font-size: 8pt !important;
+  letter-spacing: -0.005em !important;
+  text-decoration: none !important;
+  transition: color 0.15s ease;
+}
+
+html:not([data-dm-disabled="true"]) .sitebit a:hover {
+  color: var(--dm-accent-secondary) !important;
+  text-decoration: none !important;
+}
+
+html:not([data-dm-disabled="true"]) :is(.subtext, .subline) {
+  color: var(--dm-text-secondary) !important;
+  font-family: var(--dm-font-family) !important;
+  font-size: 8pt !important;
+  letter-spacing: -0.008em !important;
+}
+
+html:not([data-dm-disabled="true"]) :is(.subtext a:link, .subtext a:visited, .age a) {
+  color: var(--dm-text-secondary) !important;
+  text-decoration: none !important;
+  transition: color 0.15s ease;
+}
+
+html:not([data-dm-disabled="true"]) :is(.subtext a:hover, .age a:hover) {
+  color: var(--dm-accent) !important;
+  text-decoration: none !important;
+}
+
+html:not([data-dm-disabled="true"]) .score {
+  color: var(--dm-accent) !important;
+  font-weight: 600 !important;
+}
+
+html:not([data-dm-disabled="true"]) .hnuser {
+  color: var(--dm-accent-secondary) !important;
+  font-weight: 500 !important;
+}
+
+html:not([data-dm-disabled="true"]) tr.spacer {
+  height: 9px !important;
+}
+
+html:not([data-dm-disabled="true"]) .morelink {
+  color: var(--dm-accent) !important;
+  font-family: var(--dm-font-family) !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.01em !important;
+  display: inline-block !important;
+  margin: 14px 0 18px !important;
+  padding: 6px 16px !important;
+  background-color: var(--dm-bg-card) !important;
+  border: 1px solid var(--dm-border) !important;
+  border-radius: 980px !important;
+  text-decoration: none !important;
+  transition: all 0.2s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+html:not([data-dm-disabled="true"]) .morelink:hover {
+  background-color: var(--dm-accent) !important;
+  color: var(--dm-accent-contrast) !important;
+  border-color: var(--dm-accent) !important;
+  box-shadow: 0 2px 12px var(--dm-accent-dim) !important;
+}
+
+/* ==========================================================================
+   Upvote Arrows
+   ========================================================================== */
+
+html:not([data-dm-disabled="true"]) .votearrow {
+  filter: brightness(0) invert(0.8);
+  transition: filter 0.15s ease, transform 0.15s ease;
+}
+
+html:not([data-dm-disabled="true"]) .votelinks a:hover .votearrow {
+  filter: brightness(0) invert(1) drop-shadow(0 0 4px var(--dm-accent));
+  transform: translateY(-1px);
+}
+
+html:not([data-dm-disabled="true"]) .votearrow.rotate180 {
+  filter: brightness(0) invert(0.6);
+}
+
+html:not([data-dm-disabled="true"]) .votelinks a:hover .votearrow.rotate180 {
+  filter: brightness(0) invert(1) drop-shadow(0 0 4px var(--dm-accent));
+  transform: rotate(180deg) translateY(-1px);
+}
+
+/* ==========================================================================
+   Comments & Discussion Thread
+   ========================================================================== */
+
+html:not([data-dm-disabled="true"]) .comment-tree {
+  margin-top: 10px !important;
+}
+
+html:not([data-dm-disabled="true"]) .comhead {
+  color: var(--dm-text-secondary) !important;
+  font-family: var(--dm-font-family) !important;
+  font-size: 8pt !important;
+  letter-spacing: -0.008em !important;
+}
+
+html:not([data-dm-disabled="true"]) .comhead a:is(:link, :visited) {
+  color: var(--dm-text-secondary) !important;
+  text-decoration: none !important;
+  transition: color 0.15s ease;
+}
+
+html:not([data-dm-disabled="true"]) .comhead a:hover {
+  color: var(--dm-accent) !important;
+  text-decoration: none !important;
+}
+
+html:not([data-dm-disabled="true"]) :is(.comment, .commtext) {
+  color: var(--dm-text-primary) !important;
+  font-family: var(--dm-font-family) !important;
+  font-size: 9.5pt !important;
+  line-height: 1.55 !important;
+  letter-spacing: -0.011em !important;
+}
+
+html:not([data-dm-disabled="true"]) .commtext a:link {
+  color: var(--dm-accent) !important;
+  text-decoration: none !important;
+  border-bottom: 1px solid var(--dm-accent-dim) !important;
+  word-break: break-all !important;
+  transition: border-color 0.15s ease, opacity 0.15s ease;
+}
+
+html:not([data-dm-disabled="true"]) .commtext a:visited {
+  color: var(--dm-accent-secondary) !important;
+}
+
+html:not([data-dm-disabled="true"]) .commtext a:hover {
+  border-bottom-color: var(--dm-accent) !important;
+  opacity: 0.85 !important;
+}
+
+html:not([data-dm-disabled="true"]) .reply a:is(:link, :visited) {
+  color: var(--dm-text-secondary) !important;
+  font-size: 7.5pt !important;
+  letter-spacing: -0.005em !important;
+  text-decoration: none !important;
+  display: inline-block !important;
+  padding: 3px 8px !important;
+  border-radius: 6px !important;
+  background-color: var(--dm-bg-card) !important;
+  border: 1px solid var(--dm-border) !important;
+  transition: all 0.15s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+html:not([data-dm-disabled="true"]) .reply a:hover {
+  color: var(--dm-accent) !important;
+  border-color: var(--dm-accent) !important;
+  background-color: var(--dm-accent-dim) !important;
+}
+
+html:not([data-dm-disabled="true"]) .togg {
+  color: var(--dm-text-muted) !important;
+  font-weight: 600 !important;
+  padding: 1px 5px !important;
+  border-radius: 4px !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+  transition: all 0.15s ease;
+}
+
+html:not([data-dm-disabled="true"]) .togg:hover {
+  color: var(--dm-accent) !important;
+  background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Comment Nesting Guide Lines */
+html:not([data-dm-guides="false"]):not([data-dm-disabled="true"]) table.comment-tree tr.comtr td.ind {
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent 0px,
+    transparent 38px,
+    var(--dm-thread-line) 39px,
+    var(--dm-thread-line) 40px
+  ) !important;
+}
+
+/* Downvoted / Low-karma faded comments */
+html:not([data-dm-disabled="true"]) :is(.c5a, .c5a a:link, .c5a a:visited) {
+  color: var(--dm-text-primary) !important;
+  opacity: 0.85 !important;
+}
+
+html:not([data-dm-disabled="true"]) :is(.c73, .c73 a:link, .c73 a:visited) {
+  color: var(--dm-text-primary) !important;
+  opacity: 0.70 !important;
+}
+
+html:not([data-dm-disabled="true"]) :is(.c82, .c82 a:link, .c82 a:visited) {
+  color: var(--dm-text-primary) !important;
+  opacity: 0.55 !important;
+}
+
+html:not([data-dm-disabled="true"]) :is(.c88, .c88 a:link, .c88 a:visited) {
+  color: var(--dm-text-primary) !important;
+  opacity: 0.45 !important;
+}
+
+html:not([data-dm-disabled="true"]) :is(.c9c, .c9c a:link, .c9c a:visited) {
+  color: var(--dm-text-primary) !important;
+  opacity: 0.35 !important;
+}
+
+html:not([data-dm-disabled="true"]) :is(.cae, .cae a:link, .cae a:visited, .cbe, .cce, .cdd) {
+  color: var(--dm-text-primary) !important;
+  opacity: 0.25 !important;
+}
+
+/* ==========================================================================
+   Code Blocks, Forms, & Footer
+   ========================================================================== */
+
+html:not([data-dm-disabled="true"]) :is(pre, code) {
+  background-color: var(--dm-code-bg) !important;
+  color: #64d2ff !important;
+  border: 1px solid var(--dm-code-border) !important;
+  border-radius: 8px !important;
+  font-family: var(--dm-font-code) !important;
+  font-size: 8.5pt !important;
+}
+
+html:not([data-dm-disabled="true"]) pre {
+  padding: 12px 14px !important;
+  margin: 8px 0 !important;
+  overflow-x: auto !important;
+  line-height: 1.48 !important;
+}
+
+html:not([data-dm-disabled="true"]) code {
+  padding: 2px 6px !important;
+}
+
+html:not([data-dm-disabled="true"]) textarea {
+  background-color: var(--dm-input-bg) !important;
+  color: var(--dm-text-primary) !important;
+  border: 1px solid var(--dm-border-light) !important;
+  border-radius: 8px !important;
+  padding: 10px 12px !important;
+  font-family: var(--dm-font-family) !important;
+  font-size: 10pt !important;
+  line-height: 1.5 !important;
+  letter-spacing: -0.01em !important;
+  box-sizing: border-box !important;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  outline: none !important;
+}
+
+html:not([data-dm-disabled="true"]) :is(textarea, input[type="text"], input[type="password"]):focus {
+  border-color: var(--dm-accent) !important;
+  box-shadow: 0 0 0 3px var(--dm-accent-dim) !important;
+}
+
+html:not([data-dm-disabled="true"]) :is(input[type="text"], input[type="password"]) {
+  background-color: var(--dm-input-bg) !important;
+  color: var(--dm-text-primary) !important;
+  border: 1px solid var(--dm-border-light) !important;
+  border-radius: 8px !important;
+  padding: 6px 12px !important;
+  font-family: var(--dm-font-family) !important;
+  outline: none !important;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+html:not([data-dm-disabled="true"]) input[readonly] {
+  background-color: var(--dm-bg-card) !important;
+  color: var(--dm-text-muted) !important;
+  border: 1px solid var(--dm-border) !important;
+}
+
+html:not([data-dm-disabled="true"]) :is(input[type="submit"], button) {
+  background-color: var(--dm-bg-card) !important;
+  color: var(--dm-text-primary) !important;
+  border: 1px solid var(--dm-border-light) !important;
+  border-radius: 980px !important;
+  padding: 6px 16px !important;
+  font-family: var(--dm-font-family) !important;
+  font-size: 9pt !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.01em !important;
+  cursor: pointer !important;
+  transition: all 0.2s cubic-bezier(0.25, 0.1, 0.25, 1) !important;
+}
+
+html:not([data-dm-disabled="true"]) :is(input[type="submit"], button):hover:not(:disabled) {
+  background-color: var(--dm-accent) !important;
+  color: var(--dm-accent-contrast) !important;
+  border-color: var(--dm-accent) !important;
+  box-shadow: 0 2px 10px var(--dm-accent-dim) !important;
+}
+
+html:not([data-dm-disabled="true"]) .toptext {
+  color: var(--dm-text-primary) !important;
+  line-height: 1.6 !important;
+  font-size: 9.5pt !important;
+  letter-spacing: -0.01em !important;
+  margin-bottom: 14px !important;
+}
+
+html:not([data-dm-disabled="true"]) .toptext a:is(:link, :visited) {
+  color: var(--dm-accent) !important;
+  text-decoration: none !important;
+}
+
+html:not([data-dm-disabled="true"]) .toptext a:hover {
+  text-decoration: underline !important;
+}
+
+html:not([data-dm-disabled="true"]) :is(.yclinks, .yclinks a:link, .yclinks a:visited) {
+  color: var(--dm-text-muted) !important;
+  text-decoration: none !important;
+  transition: color 0.15s ease;
+}
+
+html:not([data-dm-disabled="true"]) .yclinks a:hover {
+  color: var(--dm-accent) !important;
+}
+
+html:not([data-dm-disabled="true"]) form[action*="algolia"] {
+  color: var(--dm-text-muted) !important;
+  margin: 14px 0 !important;
+}
+
+html:not([data-dm-disabled="true"]) form.profileform td {
+  padding: 5px 8px !important;
+  color: var(--dm-text-primary) !important;
+}
